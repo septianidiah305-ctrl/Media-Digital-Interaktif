@@ -1,0 +1,2892 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Jaga Bumi Bersama Bobo - Game Edukasi Iklim Anak 5-6 Tahun</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Fredoka', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            overflow-x: hidden;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #38BDF8 0%, #7DD3FC 45%, #86EFAC 72%, #22C55E 100%);
+        }
+
+        /* Tipografi Ramah Anak (Halus, Bulat, Kontras Tinggi, Tanpa Garis Tepi Bergerigi) */
+        .title-main-blue {
+            color: #0284C7;
+            letter-spacing: 0.02em;
+            text-shadow: 0 3px 0 rgba(2, 132, 199, 0.18);
+        }
+        .title-main-green {
+            color: #15803D;
+            letter-spacing: 0.02em;
+            text-shadow: 0 3px 0 rgba(21, 128, 61, 0.18);
+        }
+        .text-outline-blue {
+            color: #0F172A;
+            letter-spacing: 0.01em;
+        }
+        .text-outline-red {
+            color: #15803D;
+        }
+        .text-outline-dark {
+            color: #FFFFFF;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+        }
+        .text-badge-level {
+            color: #0F172A;
+            letter-spacing: 0.02em;
+        }
+
+        /* Papan Judul Bersih Tanpa Garis-Garis (Nuansa Krem Pastel Lembut) */
+        .wood-sign {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FEF9C3 100%);
+            border: 4px solid #34D399;
+            box-shadow:
+                0 8px 0 #10B981,
+                0 14px 24px rgba(0, 0, 0, 0.14);
+            position: relative;
+        }
+
+        /* Tombol Pill 3D Glossy (Biru, Ungu, Hijau) */
+        .pill-btn {
+            position: relative;
+            border: 3.5px solid #FFFFFF;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+            overflow: hidden;
+        }
+        .pill-btn::after {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 10%;
+            right: 10%;
+            height: 42%;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.08) 100%);
+            pointer-events: none;
+        }
+        .pill-btn:active {
+            transform: translateY(5px);
+        }
+
+        .pill-blue {
+            background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%);
+            box-shadow: 0 6px 0 #0369A1, 0 10px 18px rgba(0,0,0,0.22);
+        }
+        .pill-blue:active { box-shadow: 0 2px 0 #0369A1; }
+
+        .pill-purple {
+            background: linear-gradient(180deg, #C084FC 0%, #7E22CE 100%);
+            box-shadow: 0 6px 0 #581C87, 0 10px 18px rgba(0,0,0,0.22);
+        }
+        .pill-purple:active { box-shadow: 0 2px 0 #581C87; }
+
+        .pill-green {
+            background: linear-gradient(180deg, #A3E635 0%, #4D7C0F 100%);
+            box-shadow: 0 6px 0 #365314, 0 10px 18px rgba(0,0,0,0.22);
+        }
+        .pill-green:active { box-shadow: 0 2px 0 #365314; }
+
+        .pill-amber {
+            background: linear-gradient(180deg, #FBBF24 0%, #D97706 100%);
+            box-shadow: 0 6px 0 #92400E, 0 10px 18px rgba(0,0,0,0.22);
+        }
+        .pill-amber:active { box-shadow: 0 2px 0 #92400E; }
+
+        /* Kartu Pilihan A (Biru), B (Hijau), C (Ungu) */
+        .choice-frame-A {
+            background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%);
+            border: 4px solid #FFFFFF;
+            box-shadow: 0 8px 0 #0369A1, 0 14px 24px rgba(0,0,0,0.22);
+        }
+        .choice-frame-B {
+            background: linear-gradient(180deg, #A3E635 0%, #4D7C0F 100%);
+            border: 4px solid #FFFFFF;
+            box-shadow: 0 8px 0 #365314, 0 14px 24px rgba(0,0,0,0.22);
+        }
+        .choice-frame-C {
+            background: linear-gradient(180deg, #C084FC 0%, #7E22CE 100%);
+            border: 4px solid #FFFFFF;
+            box-shadow: 0 8px 0 #581C87, 0 14px 24px rgba(0,0,0,0.22);
+        }
+
+        .choice-card-wrap {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .choice-card-wrap:active {
+            transform: scale(0.96) translateY(4px);
+        }
+        .choice-card-correct {
+            transform: scale(1.07) !important;
+            filter: drop-shadow(0 0 18px rgba(163, 230, 53, 0.95));
+        }
+
+        /* Balon Ucapan Kartun */
+        .speech-bubble {
+            position: relative;
+            background: #FFFFFF;
+            border: 3px solid #38BDF8;
+            border-radius: 9999px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+        }
+        .speech-bubble::after {
+            content: "";
+            position: absolute;
+            bottom: -11px;
+            left: 34%;
+            border-width: 11px 9px 0;
+            border-style: solid;
+            border-color: #38BDF8 transparent;
+            display: block;
+            width: 0;
+        }
+        .speech-bubble::before {
+            content: "";
+            position: absolute;
+            bottom: -7px;
+            left: calc(34% + 2px);
+            border-width: 8px 7px 0;
+            border-style: solid;
+            border-color: #FFFFFF transparent;
+            display: block;
+            width: 0;
+            z-index: 1;
+        }
+
+        /* Animasi */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes waveHand {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-22deg); }
+            75% { transform: rotate(16deg); }
+        }
+        @keyframes gentleWobble {
+            0%, 100% { transform: rotate(0deg); }
+            20% { transform: rotate(-6deg); }
+            40% { transform: rotate(6deg); }
+            60% { transform: rotate(-4deg); }
+            80% { transform: rotate(4deg); }
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.4); opacity: 0; }
+            60% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes pulseHint {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .animate-float { animation: floatSlow 3.4s ease-in-out infinite; }
+        .animate-wave { transform-origin: 75% 65%; animation: waveHand 1.4s ease-in-out infinite; }
+        .animate-wobble { animation: gentleWobble 0.55s ease-in-out; }
+        .animate-bounce-in { animation: bounceIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .animate-hint { animation: pulseHint 1.1s ease-in-out infinite; }
+
+        /* Konfeti */
+        .confetti-piece {
+            position: fixed;
+            width: 13px;
+            height: 13px;
+            border-radius: 4px;
+            pointer-events: none;
+            z-index: 9999;
+            animation: confettiFall 2.3s ease-out forwards;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+
+    <!-- ==================== LATAR PEMANDANGAN ALAM KARTUN (DEKORASI TETAP) ==================== -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-16 -left-16 w-72 h-72 rounded-full bg-yellow-200/45 blur-2xl"></div>
+        <svg class="absolute top-4 left-[12%] w-36 sm:w-48 opacity-85 animate-float" viewBox="0 0 200 80">
+            <path d="M35 65 H165 A25 25 0 0 0 160 18 A35 35 0 0 0 98 12 A28 28 0 0 0 42 25 A22 22 0 0 0 35 65 Z" fill="#FFFFFF"/>
+        </svg>
+        <svg class="absolute top-8 right-[10%] w-40 sm:w-56 opacity-80" viewBox="0 0 200 80">
+            <path d="M35 65 H165 A25 25 0 0 0 160 18 A35 35 0 0 0 98 12 A28 28 0 0 0 42 25 A22 22 0 0 0 35 65 Z" fill="#FFFFFF"/>
+        </svg>
+        <svg class="absolute bottom-0 left-0 w-full h-44 sm:h-56" preserveAspectRatio="none" viewBox="0 0 1440 320">
+            <path fill="#86EFAC" d="M0,160 C320,90 540,220 880,150 C1140,100 1320,170 1440,140 L1440,320 L0,320 Z"></path>
+            <path fill="#4ADE80" d="M0,200 C360,250 720,130 1120,210 C1280,240 1380,200 1440,190 L1440,320 L0,320 Z"></path>
+            <path fill="#22C55E" d="M0,245 C420,210 920,285 1440,235 L1440,320 L0,320 Z"></path>
+        </svg>
+        <div class="absolute bottom-1 left-2 text-2xl sm:text-4xl tracking-tight">🌸🌼🌺🌷🌻</div>
+        <div class="absolute bottom-1 right-2 text-2xl sm:text-4xl tracking-tight">🌻🌷🌺🌼🌸</div>
+    </div>
+
+    <!-- ==================== BAR ATAS (HUD PEMAIN & TOMBOL GURU 3 DETIK) ==================== -->
+    <header class="w-full px-3 sm:px-6 pt-2.5 pb-1 flex items-center justify-between z-30 relative">
+        <div id="playerHud" class="hidden items-center gap-2 bg-white/90 backdrop-blur px-3 py-1 rounded-full border-2 border-amber-400 shadow">
+            <span id="hudAvatar" class="flex items-center justify-center">🐢</span>
+            <span id="hudName" class="font-bold text-slate-700 text-xs sm:text-sm max-w-[110px] truncate">Teman Bobo</span>
+            <span class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full text-xs font-extrabold border border-amber-300">
+                ⭐ <span id="hudStars">0</span>
+            </span>
+        </div>
+        <div id="headerSpacer" class="w-10"></div>
+
+        <div class="flex items-center gap-2">
+            <button onclick="toggleAudioMute()"
+                class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/90 border-2 border-sky-300 flex items-center justify-center shadow active:scale-95 transition"
+                aria-label="Suara">
+                <span id="muteIcon" class="text-lg sm:text-xl">🔔</span>
+            </button>
+
+            <button id="teacherHoldBtn"
+                onmousedown="startTeacherHold()" onmouseup="cancelTeacherHold()" onmouseleave="cancelTeacherHold()"
+                ontouchstart="startTeacherHold(event)" ontouchend="cancelTeacherHold()"
+                title="Tahan 3 detik untuk Menu Guru & Orang Tua"
+                class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/90 border-2 border-amber-400 flex items-center justify-center shadow active:scale-95 transition">
+                <svg class="w-9 h-9 -rotate-90 absolute" viewBox="0 0 36 36">
+                    <circle cx="18" cy="18" r="15" fill="none" stroke="#E2E8F0" stroke-width="3"></circle>
+                    <circle id="holdProgressCircle" cx="18" cy="18" r="15" fill="none" stroke="#EA580C" stroke-width="3.5"
+                        stroke-dasharray="94.2" stroke-dashoffset="94.2" stroke-linecap="round"></circle>
+                </svg>
+                <span class="text-lg z-10">⚙️</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== AREA KONTEN UTAMA ==================== -->
+    <main id="appContainer" class="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 pb-3 flex flex-col justify-between relative z-10">
+        <!-- Dirender dinamis -->
+    </main>
+
+    <!-- ==================== MODAL MENU GURU & ORANG TUA ==================== -->
+    <div id="teacherModal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 border-4 border-amber-400 shadow-2xl max-h-[90vh] overflow-y-auto animate-bounce-in">
+            <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3 mb-4">
+                <div class="flex items-center gap-2">
+                    <span class="text-3xl">👩‍🏫</span>
+                    <h2 class="text-xl font-extrabold text-slate-800">Menu Guru & Orang Tua</h2>
+                </div>
+                <button onclick="closeTeacherModal()" class="w-9 h-9 rounded-full bg-rose-100 text-rose-600 font-bold text-lg flex items-center justify-center">✕</button>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-xs font-bold text-slate-600 mb-1">Nama Anak / Pemain:</label>
+                <div class="flex gap-2">
+                    <input id="teacherNameInput" type="text" placeholder="Ketik nama anak..."
+                        class="flex-1 px-3.5 py-2 rounded-2xl border-2 border-slate-200 focus:border-sky-400 outline-none font-bold text-slate-700">
+                    <button onclick="saveTeacherSettings()" class="px-4 py-2 rounded-2xl bg-sky-500 text-white font-bold shadow">Simpan</button>
+                </div>
+            </div>
+
+            <div class="mb-4 bg-amber-50/70 p-3.5 rounded-2xl border-2 border-amber-200 space-y-3">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="font-bold text-slate-800 text-sm">Label Teks pada Kartu Jawaban</p>
+                        <p class="text-[11px] text-slate-500">Sesuaikan dengan kesiapan anak usia 5–6 tahun</p>
+                    </div>
+                    <button id="toggleCardLabelsBtn" onclick="toggleCardLabelsSetting()"
+                        class="px-3.5 py-1.5 rounded-xl font-bold text-xs bg-emerald-500 text-white shadow">
+                        Tampil
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between pt-2 border-t border-amber-200/70">
+                    <span class="font-bold text-slate-700 text-sm">Suara & Melodi Kartun</span>
+                    <button onclick="toggleAudioMute(); updateTeacherModalUI();" id="teacherSoundStatus"
+                        class="px-3.5 py-1 rounded-xl font-bold text-xs bg-emerald-100 text-emerald-700">Aktif</button>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <div class="flex items-center justify-between mb-2">
+                    <h3 class="font-bold text-slate-700 text-sm">Progres 5 Pulau (10 Level)</h3>
+                    <span id="teacherSessionCount" class="text-xs bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full font-bold">Sesi ini: 0/3 level</span>
+                </div>
+                <div id="teacherProgressList" class="space-y-1.5 text-xs"></div>
+            </div>
+            <div class="mb-4">
+                <button type="button" onclick="openTeacherGuideModal()"
+                    class="w-full py-2.5 px-4 rounded-2xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-extrabold text-sm border-2 border-emerald-300 flex items-center justify-center gap-2 transition">
+                    <span>📖</span>
+                    <span>Panduan Singkat Guru</span>
+                </button>
+            </div>
+
+            <div class="pt-3 border-t-2 border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                <div id="resetConfirmBox" class="hidden items-center gap-2 w-full bg-rose-50 p-2.5 rounded-2xl border border-rose-200">
+                    <span class="text-xs font-bold text-rose-700 flex-1">Hapus semua bintang & stiker?</span>
+                    <button onclick="confirmResetProgress()" class="px-3 py-1 rounded-xl bg-rose-600 text-white text-xs font-bold">Ya, Hapus</button>
+                    <button onclick="cancelResetProgress()" class="px-3 py-1 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold">Batal</button>
+                </div>
+               <button type="button" id="showResetBtn" onclick="askResetProgress()" class="px-3.5 py-2 rounded-2xl bg-rose-100 text-rose-700 font-bold text-xs">
+                    🔒 Kunci Lagi (Murid Baru)
+                </button>
+                <button onclick="unlockAllForTeacher()" class="px-3 py-2 rounded-2xl bg-sky-100 text-sky-700 font-bold text-xs">
+                    🔓 Buka Semua Pulau
+                </button>
+                <button onclick="closeTeacherModal()" class="px-5 py-2 rounded-2xl bg-emerald-500 text-white font-bold text-sm shadow ml-auto">
+                    Selesai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL ISTIRAHAT (SETELAH 3 LEVEL) ==================== -->
+    <div id="restModal" class="fixed inset-0 bg-indigo-950/80 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-gradient-to-b from-indigo-900 to-slate-900 text-white rounded-3xl max-w-md w-full p-6 border-4 border-indigo-400 text-center shadow-2xl animate-bounce-in">
+            <div class="text-4xl mb-1">🌙✨</div>
+            <div id="restBoboContainer" class="w-40 h-40 mx-auto my-1"></div>
+            <h2 class="text-2xl font-extrabold text-amber-300 mb-2">Waktunya Istirahat!</h2>
+            <p class="text-base text-indigo-100 mb-5 leading-relaxed">
+                "Mata Bobo mau tidur dulu. Kamu hebat sudah menjaga Bumi hari ini! Sampai jumpa!"
+            </p>
+            <div class="flex flex-col gap-2.5">
+                <button onclick="continueAfterRest()" class="pill-btn pill-green w-full py-3 rounded-full text-white font-extrabold text-lg">
+                    🐢 Lanjut Main Lagi
+                </button>
+                <button onclick="goHomeFromRest()" class="w-full py-2.5 rounded-full bg-indigo-800 text-indigo-200 font-bold text-sm">
+                    🏠 Kembali ke Layar Awal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL PANDUAN SINGKAT UNTUK GURU ==================== -->
+    <div id="teacherGuideModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-5">
+        
+        <div class="rounded-3xl max-w-4xl w-full p-5 sm:p-8 border-4 border-emerald-500 shadow-2xl max-h-[92vh] overflow-y-auto animate-bounce-in relative overflow-hidden"
+            style="background: linear-gradient(160deg, #ECFDF5 0%, #D1FAE5 50%, #A7F3D0 100%);">
+            <!-- Header Panduan -->
+            <div class="flex items-start justify-between gap-3 border-b-2 border-amber-200/80 pb-4 mb-6">
+                <div class="text-center flex-1">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">📋 Panduan Singkat untuk Guru</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 font-semibold mt-1">
+                        Untuk anak usia 5–6 tahun (TK B / persiapan kelas 1 SD). Durasi ideal 10–15 menit per sesi.
+                    </p>
+                </div>
+                <button type="button" onclick="closeTeacherGuideModal()"
+                    class="w-10 h-10 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-600 font-extrabold text-lg flex items-center justify-center shrink-0">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Baris 1: Tujuan Pembelajaran & Langkah di Kelas -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mb-5">
+                <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm">
+                    <h3 class="font-extrabold text-slate-800 text-lg mb-2.5">Tujuan Pembelajaran</h3>
+                    <ul class="text-xs sm:text-sm text-slate-700 space-y-2 list-disc pl-4 leading-relaxed">
+                        <li><b>Nilai agama &amp; budi pekerti:</b> menyayangi Bumi dan lingkungan sebagai ciptaan Tuhan.</li>
+                        <li><b>Jati diri:</b> berani mencoba menjawab, sabar bergiliran, dan bangga menjaga alam.</li>
+                        <li><b>Dasar literasi:</b> menyimak cerita bergambar, bernyanyi lagu pulau, dan membaca kata sederhana.</li>
+                        <li><b>Dasar sains &amp; kepedulian:</b> memilah sampah, menghemat air, merawat pohon, menghemat listrik, dan memilih kendaraan ramah Bumi.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm">
+                    <h3 class="font-extrabold text-slate-800 text-lg mb-2.5">Langkah di Kelas</h3>
+                    <ol class="text-xs sm:text-sm text-slate-700 space-y-2 list-decimal pl-4 leading-relaxed">
+                        <li><b>Pembukaan (2 menit):</b> ajak anak memilih karakter (Popi, Robi, Kiki, Lala, Rara, Adel) dan bercerita tentang kebiasaan menjaga lingkungan.</li>
+                        <li><b>Video Lagu &amp; Cerita (3 menit):</b> putar video lagu pulau lalu simak cerita bergambar bersama Bobo.</li>
+                        <li><b>Bermain (5–8 menit):</b> pilih 1–2 pintu level saja per sesi agar perhatian anak tetap fokus.</li>
+                        <li><b>Penutup (2 menit):</b> lihat bintang dan stiker di Album, lalu beri pujian dan refleksi singkat.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Baris 2: Tabel Isi Permainan & Saran Pendampingan -->
+            <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm mb-5 overflow-x-auto">
+                <h3 class="font-extrabold text-slate-800 text-lg mb-3">Isi Permainan &amp; Saran Pendampingan</h3>
+                <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                    <thead>
+                       <tr class="bg-emerald-100/90 text-emerald-950 border-b-2 border-emerald-300">
+                            <th class="py-2.5 px-3 font-extrabold">Bagian</th>
+                            <th class="py-2.5 px-3 font-extrabold">Kemampuan yang Dilatih</th>
+                            <th class="py-2.5 px-3 font-extrabold">Saran untuk Guru</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                        <tr>
+                            <td class="py-2.5 px-3 font-bold">🎵 Video Lagu Pulau</td>
+                            <td class="py-2.5 px-3">Menyimak irama, bahasa, dan makna lagu</td>
+                            <td class="py-2.5 px-3">Putar di awal pulau; ajak anak bernyanyi dan bergerak bersama.</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2.5 px-3 font-bold">🚪 Pintu Level 1 (Mengenal)</td>
+                            <td class="py-2.5 px-3">Menyimak cerita, kosakata, observasi gambar</td>
+                            <td class="py-2.5 px-3">Hentikan sejenak saat cerita dan tanyakan pendapat anak.</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2.5 px-3 font-bold">🚪 Pintu Level 2 (Bertindak)</td>
+                            <td class="py-2.5 px-3">Kebiasaan baik &amp; keputusan peduli Bumi</td>
+                            <td class="py-2.5 px-3">Hubungkan pilihan jawaban dengan tindakan nyata sehari-hari.</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2.5 px-3 font-bold">📒 Album Stiker</td>
+                            <td class="py-2.5 px-3">Ingatan, refleksi, dan rasa bangga</td>
+                            <td class="py-2.5 px-3">Ajak anak menyebut stiker yang didapat dan cara menjaganya.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Baris 3: Pengamatan Capaian & Tips & Keamanan -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mb-5">
+                <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-extrabold text-slate-800 text-lg mb-2.5">Pengamatan Capaian</h3>
+                        <ul class="text-xs sm:text-sm text-slate-700 space-y-2 list-disc pl-4 leading-relaxed">
+                            <li>Anak dapat membuang dan memilah sampah pada tempatnya.</li>
+                            <li>Anak dapat menyebutkan cara menghemat air dan mematikan lampu/alat saat tidak dipakai.</li>
+                            <li>Anak dapat menunjukkan kepedulian pada tanaman dan udara bersih.</li>
+                            <li>Anak dapat memilih kendaraan yang lebih ramah Bumi.</li>
+                        </ul>
+                    </div>
+                    <p class="text-xs font-extrabold text-slate-700 mt-4 pt-2 border-t border-slate-100">
+                        Catat dengan BB / MB / BSH / BSB sesuai format penilaian sekolah.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm">
+                    <h3 class="font-extrabold text-slate-800 text-lg mb-2.5">Tips &amp; Keamanan</h3>
+                    <ul class="text-xs sm:text-sm text-slate-700 space-y-2 list-disc pl-4 leading-relaxed">
+                        <li>Selalu dampingi anak; batasi layar maksimal 15 menit.</li>
+                        <li>Tanpa iklan, tanpa login, dan menyimpan progres lokal di perangkat.</li>
+                        <li>Versi offline bisa dibuka tanpa internet di Chrome/Edge bersama file PNG dan MP4 di folder yang sama.</li>
+                        <li>Suara tidak keluar? Cek tombol suara di pojok kanan atas dan volume perangkat.</li>
+                        <li>Atur label teks kartu atau gunakan <b>🔒 Kunci Lagi (Murid Baru)</b> di Menu Guru saat berganti anak.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Baris 4: Tentang Pengembang -->
+            <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm mb-6">
+                <h3 class="font-extrabold text-slate-800 text-lg mb-3">Tentang Pengembang</h3>
+                <div class="grid grid-cols-[125px_1fr] sm:grid-cols-[150px_1fr] gap-y-2 text-xs sm:text-sm text-slate-700">
+                    <span class="font-bold text-slate-800">Pengembang</span>
+                    <span>Diah Ayu Septiani</span>
+                    <span class="font-bold text-slate-800">NIM/Kelas</span>
+                    <span>23010684126/2023 C</span>
+                    <span class="font-bold text-slate-800">Supervisor</span>
+                    <span>Ibu Fatiha Khoritunnisa Elfahmi, S.Pd., M.Pd., M.Ed</span>
+                    <span class="font-bold text-slate-800">Program Studi</span>
+                    <span>S1 Pendidikan Guru Pendidikan Anak Usia Dini (PGPAUD)</span>
+                    <span class="font-bold text-slate-800">Instansi</span>
+                    <span>Universitas Negeri Surabaya</span>
+                    <span class="font-bold text-slate-800">Mata Kuliah</span>
+                    <span>Edu-tech for Young Children</span>
+                </div>
+            </div>
+
+            <!-- <!-- Tombol Aksi Bawah -->
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-1">
+                <button type="button" onclick="closeTeacherGuideModal(); startFromSplash();"
+                    class="pill-btn pill-amber px-8 py-3 rounded-full text-white font-extrabold text-base sm:text-lg flex items-center gap-2">
+                    <span>▶️</span>
+                    <span class="text-outline-dark">Mulai bermain</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTeacherGuideModal() {
+            AudioEngine.playPop();
+            const m = document.getElementById('teacherGuideModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeTeacherGuideModal() {
+            AudioEngine.playPop();
+            const m = document.getElementById('teacherGuideModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+    </script>
+
+    <script>
+        /* =========================================================================
+           1. AUDIO ENGINE: MELODI KARTUN CERIA & NARATOR BERUBAH NADA
+           ========================================================================= */
+        const AudioEngine = {
+            ctx: null,
+            muted: false,
+            speechRate: 0.98,
+            lastText: "",
+            selectedVoice: null,
+
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) this.ctx = new AudioCtx();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume().catch(() => {});
+                }
+                this.loadVoices();
+            },
+
+            loadVoices() {
+                if (!('speechSynthesis' in window)) return;
+                const pick = () => {
+                    const voices = window.speechSynthesis.getVoices();
+                    const idVoices = voices.filter(v =>
+                        v.lang.toLowerCase().includes('id')
+                    );
+                    this.selectedVoice =
+                        idVoices.find(v => /gadis|damayanti|google|female|wanita/i.test(v.name)) ||
+                        idVoices[0] ||
+                        null;
+                };
+                pick();
+                window.speechSynthesis.onvoiceschanged = pick;
+            },
+
+            speak(text, onEnd = null) {
+                this.lastText = text;
+                if (this.muted) {
+                    if (onEnd) setTimeout(onEnd, 450);
+                    return;
+                }
+
+                this.playBoboChime();
+
+                if ('speechSynthesis' in window) {
+                    try {
+                        window.speechSynthesis.cancel();
+                        if (!this.selectedVoice) this.loadVoices();
+
+                        const utter = new SpeechSynthesisUtterance(text);
+                        if (this.selectedVoice) utter.voice = this.selectedVoice;
+                        utter.lang = 'id-ID';
+                        utter.rate = this.speechRate;
+                        utter.pitch = 1.45;
+                        utter.volume = 1.0;
+
+                        if (onEnd) {
+                            utter.onend = () => onEnd();
+                            utter.onerror = () => onEnd();
+                        }
+                        window.speechSynthesis.speak(utter);
+                        return;
+                    } catch (e) {}
+                }
+
+                if (onEnd) setTimeout(onEnd, 1200);
+            },
+
+            stopSpeech() {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                }
+            },
+
+            playTone(freq, dur = 0.25, type = 'triangle', delay = 0, vol = 0.35) {
+                if (this.muted) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const startPlay = () => {
+                    const now = this.ctx.currentTime + delay;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.linearRampToValueAtTime(vol, now + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + dur + 0.02);
+                };
+
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume().then(startPlay).catch(() => {});
+                } else {
+                    startPlay();
+                }
+            },
+
+            playBoboChime() {
+                this.playTone(659.25, 0.14, 'triangle', 0, 0.3);
+                this.playTone(783.99, 0.14, 'triangle', 0.09, 0.3);
+                this.playTone(1046.50, 0.22, 'triangle', 0.18, 0.35);
+            },
+
+            playPop() {
+                this.playTone(580, 0.12, 'triangle', 0, 0.32);
+                this.playTone(880, 0.15, 'triangle', 0.06, 0.3);
+            },
+
+            playCorrect() {
+                [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((n, i) =>
+                    this.playTone(n, 0.24, 'triangle', i * 0.07, 0.35)
+                );
+            },
+
+            playGentleTryAgain() {
+                this.playTone(440.00, 0.2, 'sine', 0, 0.3);
+                this.playTone(392.00, 0.28, 'sine', 0.15, 0.3);
+            },
+
+            playFanfare() {
+                const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+                const times = [0, 0.11, 0.22, 0.34, 0.5, 0.64];
+                notes.forEach((n, i) => this.playTone(n, 0.28, 'triangle', times[i], 0.35));
+            },
+
+            playSongNote(lineIdx) {
+                const scale = [
+                    [523.25, 587.33, 659.25, 523.25],
+                    [659.25, 698.46, 783.99, 783.99],
+                    [783.99, 880.00, 783.99, 659.25],
+                    [587.33, 659.25, 523.25, 523.25]
+                ];
+                scale[lineIdx % 4].forEach((n, i) => this.playTone(n, 0.26, 'triangle', i * 0.15, 0.32));
+            }
+        };
+
+        function toggleAudioMute() {
+            AudioEngine.muted = !AudioEngine.muted;
+            if (AudioEngine.muted) AudioEngine.stopSpeech();
+            document.getElementById('muteIcon').textContent = AudioEngine.muted ? '🔇' : '🔔';
+        }
+
+        /* =========================================================================
+           2. KARAKTER CHIBI BOBO SI KURA-KURA
+           ========================================================================= */
+        function renderChibiBoboSVG(mood = 'think', sizeClass = 'w-36 h-36 sm:w-44 sm:h-44') {
+            const isWave = mood === 'wave';
+            const isThink = mood === 'think';
+            const isSleep = mood === 'sleep';
+
+            return `
+            <svg viewBox="0 0 240 240" class="${sizeClass} drop-shadow-xl select-none overflow-visible">
+                <ellipse cx="110" cy="222" rx="58" ry="11" fill="rgba(20, 83, 45, 0.25)"/>
+                <path d="M52 162 C44 102, 168 102, 162 162 Z" fill="#16A34A" stroke="#14532D" stroke-width="5"/>
+                <polygon points="108,114 128,125 128,144 108,153 88,144 88,125" fill="#4ADE80" stroke="#14532D" stroke-width="3.5"/>
+                <rect x="48" y="156" width="118" height="14" rx="7" fill="#FACC15" stroke="#854D0E" stroke-width="3.5"/>
+                <rect x="74" y="182" width="24" height="34" rx="12" fill="#86EFAC" stroke="#15803D" stroke-width="4"/>
+                <rect x="120" y="182" width="24" height="34" rx="12" fill="#86EFAC" stroke="#15803D" stroke-width="4"/>
+                <path d="M74 146 L142 146 L148 188 L68 188 Z" rx="14" fill="#38BDF8" stroke="#0369A1" stroke-width="4"/>
+                <circle cx="108" cy="167" r="10" fill="#4ADE80" stroke="#FFFFFF" stroke-width="2.5"/>
+                <ellipse cx="58" cy="162" rx="18" ry="12" transform="rotate(-20 58 162)" fill="#86EFAC" stroke="#15803D" stroke-width="4"/>
+                ${isThink ? `
+                    <path d="M142 154 Q158 142 132 126" fill="none" stroke="#15803D" stroke-width="16" stroke-linecap="round"/>
+                    <path d="M142 154 Q158 142 132 126" fill="none" stroke="#86EFAC" stroke-width="10" stroke-linecap="round"/>
+                ` : `
+                    <g class="${isWave ? 'animate-wave' : ''}">
+                        <ellipse cx="162" cy="146" rx="20" ry="12" transform="rotate(-35 162 146)" fill="#86EFAC" stroke="#15803D" stroke-width="4"/>
+                    </g>
+                `}
+                <circle cx="108" cy="84" r="54" fill="#86EFAC" stroke="#15803D" stroke-width="4.5"/>
+                <path d="M108 30 C86 8, 126 2, 136 22 C125 29, 115 30, 108 30 Z" fill="#22C55E" stroke="#14532D" stroke-width="3.5"/>
+                <path d="M108 30 C92 16, 74 22, 78 36 C90 36, 100 33, 108 30 Z" fill="#4ADE80" stroke="#14532D" stroke-width="3.5"/>
+                <ellipse cx="72" cy="96" rx="10" ry="6" fill="#FDA4AF" opacity="0.9"/>
+                <ellipse cx="144" cy="96" rx="10" ry="6" fill="#FDA4AF" opacity="0.9"/>
+                ${isSleep ? `
+                    <path d="M76 82 Q88 92 100 82" fill="none" stroke="#14532D" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M116 82 Q128 92 140 82" fill="none" stroke="#14532D" stroke-width="4.5" stroke-linecap="round"/>
+                    <text x="164" y="45" font-size="26" font-weight="bold" fill="#FDE047" stroke="#854D0E" stroke-width="1.5">Zzz</text>
+                ` : `
+                    <ellipse cx="88" cy="80" rx="13" ry="15" fill="#1E293B"/>
+                    <circle cx="83" cy="74" r="5" fill="#FFFFFF"/>
+                    <circle cx="92" cy="85" r="2.5" fill="#FFFFFF"/>
+                    <ellipse cx="128" cy="80" rx="13" ry="15" fill="#1E293B"/>
+                    <circle cx="123" cy="74" r="5" fill="#FFFFFF"/>
+                    <circle cx="132" cy="85" r="2.5" fill="#FFFFFF"/>
+                `}
+                ${isSleep ? `
+                    <path d="M102 104 Q108 110 114 104" fill="none" stroke="#14532D" stroke-width="3.5" stroke-linecap="round"/>
+                ` : `
+                    <path d="M96 101 Q108 118 120 101 Z" fill="#FB7185" stroke="#881337" stroke-width="3" stroke-linejoin="round"/>
+                `}
+                ${isThink ? `
+                    <g class="animate-float">
+                        <text x="170" y="78" font-size="56" font-weight="900" fill="#FACC15" stroke="#92400E" stroke-width="3.5">?</text>
+                    </g>
+                ` : ''}
+            </svg>`;
+        }
+
+        /* =========================================================================
+           3. ILUSTRASI KARTU JAWABAN BERLATAR PEMANDANGAN LEMBUT
+           ========================================================================= */
+        function renderCardSceneIllustration(visualKey) {
+            const scenes = {
+                'trash_bin': { bg: 'from-sky-200 via-sky-100 to-emerald-300', main: '🗑️', sub: '🌳✨' },
+                'river_dirty': { bg: 'from-sky-200 via-cyan-200 to-blue-400', main: '🏞️', sub: '🛍️🥤' },
+                'gutter_dirty': { bg: 'from-slate-300 via-stone-200 to-stone-400', main: '🕳️', sub: '🍌🧃' },
+                'banana_peel': { bg: 'from-amber-100 via-yellow-50 to-emerald-200', main: '🍌', sub: '✨' },
+                'ball': { bg: 'from-sky-200 via-sky-100 to-emerald-300', main: '⚽', sub: '🌱' },
+                'shoe': { bg: 'from-orange-100 via-amber-50 to-stone-200', main: '👟', sub: '' },
+                'chair': { bg: 'from-amber-100 via-orange-50 to-amber-200', main: '🪑', sub: '' },
+                'sick_fish': { bg: 'from-cyan-200 via-blue-200 to-blue-400', main: '🐟', sub: '🤒💧' },
+                'balloon': { bg: 'from-sky-200 via-blue-100 to-sky-200', main: '🎈', sub: '☁️' },
+                'throw_bush': { bg: 'from-sky-100 via-emerald-100 to-emerald-300', main: '🌿', sub: '🍬❌' },
+                'throw_bin': { bg: 'from-sky-200 via-emerald-100 to-emerald-300', main: '🗑️', sub: '🍬⬇️' },
+                'under_chair': { bg: 'from-amber-100 via-stone-100 to-stone-300', main: '🪑', sub: '🍬⬇️' },
+                'park_dirty': { bg: 'from-stone-200 via-amber-100 to-stone-300', main: '🏞️', sub: '🗑️🍌🪰' },
+                'park_clean': { bg: 'from-sky-200 via-emerald-100 to-emerald-400', main: '🌳', sub: '🌻🦋' },
+                'bin_leaf': { bg: 'from-emerald-100 via-green-50 to-emerald-300', main: '🟢', sub: '🍃🍎' },
+                'bin_bottle': { bg: 'from-sky-100 via-blue-50 to-sky-300', main: '🔵', sub: '🧴🥫' },
+                'bin_paper': { bg: 'from-amber-100 via-yellow-50 to-amber-300', main: '🟡', sub: '📄📦' },
+                'flower_pot': { bg: 'from-sky-100 via-emerald-50 to-emerald-300', main: '🪴', sub: '🌺✨' },
+                'bread': { bg: 'from-amber-100 via-orange-50 to-amber-200', main: '🍞', sub: '' },
+                'cloth_bag': { bg: 'from-emerald-100 via-teal-50 to-emerald-200', main: '👜', sub: '🌿✨' },
+                'plastic_bag': { bg: 'from-slate-200 via-slate-100 to-slate-300', main: '🛍️', sub: '' },
+                'single_bottle': { bg: 'from-sky-100 via-slate-100 to-slate-200', main: '🥤', sub: '' },
+                'draw_paper': { bg: 'from-pink-100 via-amber-50 to-sky-200', main: '🎨', sub: '🖍️📄' },
+                'throw_street': { bg: 'from-slate-300 via-stone-200 to-stone-400', main: '🛣️', sub: '📄💨' },
+                'dirty_water': { bg: 'from-amber-200 via-stone-300 to-amber-400', main: '💧', sub: '🦠🟤' },
+                'clean_glass': { bg: 'from-sky-200 via-cyan-100 to-sky-300', main: '🥛', sub: '✨💧' },
+                'puddle': { bg: 'from-stone-200 via-amber-100 to-stone-300', main: '🥾', sub: '💦' },
+                'rain_cloud': { bg: 'from-sky-300 via-sky-200 to-blue-300', main: '🌧️', sub: '💧💧' },
+                'lamp': { bg: 'from-amber-100 via-yellow-50 to-amber-200', main: '💡', sub: '✨' },
+                'wash_before_eat': { bg: 'from-sky-100 via-cyan-50 to-emerald-200', main: '🧼', sub: '🙌🍽️' },
+                'sleeping': { bg: 'from-indigo-200 via-purple-100 to-indigo-300', main: '😴', sub: '🌙' },
+                'cycling': { bg: 'from-sky-200 via-emerald-100 to-emerald-300', main: '🚲', sub: '🌳' },
+                'rock': { bg: 'from-stone-200 via-stone-100 to-stone-300', main: '🪨', sub: '' },
+                'watered_flower': { bg: 'from-sky-200 via-emerald-100 to-emerald-300', main: '🌺', sub: '💧☀️' },
+                'toy_car': { bg: 'from-amber-100 via-rose-50 to-amber-200', main: '🧸', sub: '' },
+                'dry_river': { bg: 'from-amber-200 via-orange-100 to-amber-300', main: '🏜️', sub: '☀️' },
+                'clean_river_fish': { bg: 'from-sky-200 via-cyan-200 to-blue-400', main: '🌊', sub: '🐠🐟' },
+                'tap_open': { bg: 'from-sky-100 via-blue-100 to-blue-300', main: '🚰', sub: '💦🌊' },
+                'tap_closed': { bg: 'from-emerald-100 via-teal-50 to-emerald-200', main: '🚰', sub: '🛑✨' },
+                'tap_wide': { bg: 'from-blue-200 via-cyan-100 to-blue-400', main: '🚿', sub: '🌊💦' },
+                'hose_splash': { bg: 'from-sky-200 via-blue-100 to-emerald-300', main: '🌊', sub: '🌱💦' },
+                'watering_can': { bg: 'from-sky-200 via-emerald-100 to-emerald-300', main: '🫖', sub: '🌱💧' },
+                'big_bucket_splash': { bg: 'from-sky-200 via-blue-100 to-blue-300', main: '🪣', sub: '💦🌊' },
+                'tell_adult': { bg: 'from-amber-100 via-rose-50 to-emerald-200', main: '👩‍👧', sub: '🗣️🚰' },
+                'ignore_leak': { bg: 'from-slate-200 via-slate-100 to-slate-300', main: '🙈', sub: '💧' },
+                'play_water': { bg: 'from-sky-200 via-cyan-100 to-blue-300', main: '💦', sub: '🤪' },
+                'bucket_rain': { bg: 'from-sky-300 via-sky-100 to-emerald-300', main: '🪣', sub: '🌧️💧' },
+                'bed': { bg: 'from-indigo-100 via-purple-50 to-indigo-200', main: '🛏️', sub: '' },
+                'scoop_bath': { bg: 'from-sky-100 via-cyan-50 to-sky-200', main: '🛁', sub: '🥣💧' },
+                'apple': { bg: 'from-sky-100 via-emerald-50 to-emerald-200', main: '🍎', sub: '🍃' },
+                'fish': { bg: 'from-cyan-200 via-blue-100 to-blue-300', main: '🐟', sub: '🫧' },
+                'bird': { bg: 'from-sky-200 via-sky-100 to-emerald-200', main: '🐦', sub: '🌳🪺' },
+                'cow': { bg: 'from-sky-200 via-emerald-100 to-emerald-300', main: '🐄', sub: '🌾' },
+                'street_pole': { bg: 'from-slate-200 via-stone-100 to-stone-300', main: '🚏', sub: '☀️' },
+                'shady_tree': { bg: 'from-sky-200 via-emerald-100 to-emerald-400', main: '🌳', sub: '🐢🍃' },
+                'bare_roof': { bg: 'from-amber-100 via-stone-200 to-stone-300', main: '🏚️', sub: '☀️' },
+                'cough_smoke': { bg: 'from-stone-300 via-slate-200 to-stone-400', main: '😷', sub: '💨🌫️' },
+                'fresh_park': { bg: 'from-sky-200 via-emerald-100 to-emerald-300', main: '😊', sub: '🍃🌳' },
+                'dusty_road': { bg: 'from-amber-200 via-stone-200 to-amber-300', main: '🤧', sub: '🌫️' },
+                'barren_forest': { bg: 'from-amber-200 via-stone-200 to-stone-300', main: '🪵', sub: '🪓' },
+                'burning_forest': { bg: 'from-orange-200 via-red-100 to-amber-300', main: '🔥', sub: '💨' },
+                'lush_forest': { bg: 'from-sky-200 via-emerald-200 to-green-400', main: '🌲', sub: '🌳🦌' },
+                'seed': { bg: 'from-amber-100 via-orange-50 to-amber-300', main: '🫘', sub: '✨🌱' },
+                'toy': { bg: 'from-purple-100 via-pink-50 to-purple-200', main: '🤖', sub: '' },
+                'water_and_sun': { bg: 'from-sky-200 via-amber-100 to-emerald-200', main: '☀️', sub: '💧🌱' },
+                'tv_chair': { bg: 'from-slate-200 via-slate-100 to-slate-300', main: '📺', sub: '🪑' },
+                'shoe_hat': { bg: 'from-sky-100 via-amber-50 to-sky-200', main: '🧢', sub: '👟' },
+                'big_tree_fruit': { bg: 'from-sky-200 via-emerald-100 to-emerald-400', main: '🌳', sub: '🍎🍎' },
+                'bloom_flower': { bg: 'from-sky-200 via-emerald-100 to-emerald-300', main: '🌻', sub: '🦋' },
+                'tiny_sprout': { bg: 'from-sky-100 via-emerald-50 to-amber-200', main: '🌱', sub: '✨' },
+                'child_water_plant': { bg: 'from-sky-200 via-emerald-100 to-emerald-300', main: '🧑‍🌾', sub: '🫖🌱' },
+                'step_plant': { bg: 'from-stone-200 via-amber-100 to-stone-300', main: '🥾', sub: '🥀' },
+                'pull_plant': { bg: 'from-rose-100 via-stone-100 to-stone-200', main: '🥀', sub: '❌' },
+                'plant_new_tree': { bg: 'from-sky-200 via-emerald-100 to-emerald-400', main: '🌳', sub: '🌱✨' },
+                'cut_trees': { bg: 'from-amber-200 via-stone-200 to-stone-300', main: '🪓', sub: '🪵' },
+                'book': { bg: 'from-sky-100 via-blue-50 to-sky-200', main: '📘', sub: '' },
+                'kid_small': { bg: 'from-amber-100 via-pink-50 to-amber-200', main: '👶', sub: '' },
+                'cat': { bg: 'from-amber-100 via-orange-50 to-emerald-200', main: '🐱', sub: '' },
+                'adult': { bg: 'from-sky-100 via-emerald-50 to-emerald-200', main: '👨‍👩‍👧', sub: '🔌✅' },
+                'fan': { bg: 'from-sky-100 via-cyan-50 to-sky-200', main: '🌀', sub: '💨❄️' },
+                'radio': { bg: 'from-amber-100 via-yellow-50 to-amber-200', main: '📻', sub: '🎶' },
+                'wardrobe': { bg: 'from-amber-200 via-orange-100 to-amber-300', main: '🚪', sub: '' },
+                'bookshelf': { bg: 'from-amber-100 via-stone-100 to-amber-200', main: '📚', sub: '' },
+                'fridge': { bg: 'from-sky-100 via-cyan-50 to-blue-200', main: '🧊', sub: '🥛🍎' },
+                'cable': { bg: 'from-amber-100 via-yellow-50 to-amber-200', main: '🔌', sub: '⚡' },
+                'water_pipe': { bg: 'from-sky-100 via-blue-50 to-sky-200', main: '🚿', sub: '💧' },
+                'rope': { bg: 'from-amber-100 via-stone-100 to-amber-200', main: '🪢', sub: '' },
+                'lamp_on': { bg: 'from-amber-200 via-yellow-100 to-amber-300', main: '💡', sub: '✨☀️' },
+                'lamp_off': { bg: 'from-slate-200 via-slate-100 to-emerald-200', main: '💡', sub: '📴✅' },
+                'many_lamps': { bg: 'from-amber-200 via-yellow-100 to-orange-200', main: '💡', sub: '💡💡' },
+                'closed_window': { bg: 'from-slate-600 via-slate-500 to-slate-700', main: '⬛', sub: '🪟' },
+                'open_window_sun': { bg: 'from-sky-200 via-amber-100 to-emerald-200', main: '🪟', sub: '☀️✨' },
+                'tv_off': { bg: 'from-slate-200 via-slate-100 to-emerald-200', main: '📺', sub: '🛑✅' },
+                'tv_loud': { bg: 'from-purple-200 via-pink-100 to-purple-300', main: '📺', sub: '🔊⚡' },
+                'solar_panel': { bg: 'from-sky-200 via-amber-100 to-blue-300', main: '🔋', sub: '☀️⚡' },
+                'desk_lamp': { bg: 'from-amber-100 via-orange-50 to-amber-200', main: '🛋️', sub: '💡' },
+                'fan_off_leave': { bg: 'from-sky-100 via-emerald-50 to-emerald-200', main: '🚶', sub: '📴✅' },
+                'car': { bg: 'from-sky-200 via-stone-100 to-stone-300', main: '🚗', sub: '🛣️' },
+                'bicycle': { bg: 'from-sky-200 via-emerald-100 to-emerald-300', main: '🚲', sub: '🌿' },
+                'ship': { bg: 'from-sky-200 via-cyan-200 to-blue-400', main: '🚢', sub: '🌊' },
+                'airplane': { bg: 'from-sky-300 via-sky-200 to-blue-200', main: '✈️', sub: '☁️' },
+                'bus': { bg: 'from-sky-200 via-amber-100 to-stone-300', main: '🚌', sub: '🛣️' },
+                'pedicab': { bg: 'from-sky-200 via-emerald-100 to-stone-300', main: '🛺', sub: '' },
+                'scooter': { bg: 'from-sky-200 via-pink-100 to-emerald-200', main: '🛴', sub: '' },
+                'rowboat': { bg: 'from-sky-200 via-cyan-100 to-blue-300', main: '🚣', sub: '🌊' },
+                'smoky_car': { bg: 'from-stone-300 via-slate-200 to-stone-400', main: '🚗', sub: '💨🌫️' },
+                'walking': { bg: 'from-sky-200 via-emerald-100 to-emerald-300', main: '🚶‍♂️', sub: '🌳☀️' },
+                'motorbike': { bg: 'from-stone-200 via-slate-100 to-stone-300', main: '🏍️', sub: '💨' },
+                'many_cars': { bg: 'from-stone-300 via-slate-200 to-stone-400', main: '🚗', sub: '🚙🚕💨' },
+                'bus_friends': { bg: 'from-sky-200 via-emerald-100 to-emerald-300', main: '🚌', sub: '👧👦✨' },
+                'small_plane': { bg: 'from-sky-200 via-sky-100 to-blue-200', main: '🛩️', sub: '☁️' },
+                'smoky_truck': { bg: 'from-stone-300 via-slate-200 to-stone-400', main: '🚚', sub: '💨🌫️' },
+                'electric_bike': { bg: 'from-sky-200 via-emerald-100 to-emerald-300', main: '🛵', sub: '⚡🍃' },
+                'blue_sky': { bg: 'from-sky-300 via-sky-200 to-emerald-200', main: '☀️', sub: '🌤️🌈' },
+                'black_smoke_sky': { bg: 'from-slate-400 via-stone-300 to-slate-500', main: '🌫️', sub: '💨' },
+                'cloudy_sky': { bg: 'from-sky-200 via-slate-100 to-sky-200', main: '⛅', sub: '☁️' },
+                'kid_cycling_park': { bg: 'from-sky-200 via-emerald-100 to-emerald-400', main: '🚴', sub: '🌳🦋' }
+            };
+
+            const s = scenes[visualKey] || { bg: 'from-sky-200 to-emerald-200', main: '🌍', sub: '✨' };
+            return `
+            <div class="w-full h-full rounded-2xl bg-gradient-to-b ${s.bg} relative flex flex-col items-center justify-center overflow-hidden p-2">
+                <div class="text-5xl sm:text-7xl drop-shadow-md transform transition-transform group-hover:scale-110">${s.main}</div>
+                ${s.sub ? `<div class="text-xl sm:text-2xl mt-1 tracking-wider opacity-95">${s.sub}</div>` : ''}
+            </div>`;
+        }
+
+        /* =========================================================================
+           4. DATA AVATAR (PNG ASLI) & 5 MAP x 2 LEVEL = 10 LEVEL & 50 SOAL
+           ========================================================================= */
+        const AVATARS = [
+            { id: 'popi', img: 'Popi.png', label: 'Popi' },
+            { id: 'robi', img: 'Robi.png', label: 'Robi' },
+            { id: 'kiki', img: 'Kiki.png', label: 'Kiki' },
+            { id: 'lala', img: 'Lala.png', label: 'Lala' },
+            { id: 'rara', img: 'Rara.png', label: 'Rara' },
+            { id: 'adel', img: 'Adel.png', label: 'Adel' }
+        ];
+
+        const MAPS_DATA = [
+            {
+               id: 'sampah',
+                number: 1,
+                title: 'Pulau Sampah',
+                setting: 'Taman Kota',
+                icon: '🗑️',
+                color: 'from-amber-400 to-orange-500',
+                videoFile: 'lagu_sampah.mp4',
+                levels: [
+                    {
+                        levelNum: 1,
+                        globalNum: 1,
+                        id: 'sampah-1',
+                        title: 'Sampah Dibuang ke Mana?',
+                        introSpeech: 'Halo! Di Taman Kota, ayo kita belajar sampah itu apa dan dibuang ke mana!',
+                        sticker: { id: 'stk-1', emoji: '🗑️', name: 'Pahlawan Taman Bersih' },
+                        videoTitle: 'Taman yang Kotor',
+                        videoScenes: [
+                            { emoji: '🏞️🍌🥤', text: 'Bobo melihat taman kota penuh sampah berserakan.' },
+                            { emoji: '🍌📄🛍️', text: 'Sampah itu kulit pisang, plastik, dan kertas bekas.' },
+                            { emoji: '🗑️✨', text: 'Tempat sampah adalah rumah bagi semua sampah.' },
+                            { emoji: '🌊🐟🤒', text: 'Sampah di sungai dan selokan membuat ikan sakit.' },
+                            { emoji: '🌳🌻😊', text: 'Setelah dibuang ke tempat sampah, taman bersih lagi!' }
+                        ],
+                        songTitle: 'Lagu: Tempat Sampah',
+                        songLines: [
+                            { emoji: '🤏🛍️', lyric: 'Tik tik tik, kupungut plastik' },
+                            { emoji: '🗑️✨', lyric: 'Tung tung tung, ke tempat sampah' },
+                            { emoji: '🌳😊', lyric: 'Taman bersih, hati senang' },
+                            { emoji: '🌍🥳', lyric: 'Bumi tersenyum, hore!' }
+                        ],
+                        quizzes: [
+                            {
+                                q: 'Di mana kita membuang sampah?',
+                                opts: [
+                                    { key: 'trash_bin', label: 'Tempat sampah' },
+                                    { key: 'river_dirty', label: 'Di sungai' },
+                                    { key: 'gutter_dirty', label: 'Di selokan' }
+                                ],
+                                ans: 0,
+                                fact: 'Pintar! Tempat sampah adalah rumah untuk sampah.'
+                            },
+                            {
+                                q: 'Mana yang termasuk sampah?',
+                                opts: [
+                                    { key: 'banana_peel', label: 'Kulit pisang' },
+                                    { key: 'ball', label: 'Bola mainan' },
+                                    { key: 'shoe', label: 'Sepatu' }
+                                ],
+                                ans: 0,
+                                fact: 'Betul! Kulit pisang adalah sampah yang harus dibuang.'
+                            },
+                            {
+                                q: 'Kalau sampah dibuang ke sungai, siapa yang sakit?',
+                                opts: [
+                                    { key: 'chair', label: 'Kursi' },
+                                    { key: 'sick_fish', label: 'Ikan' },
+                                    { key: 'balloon', label: 'Balon' }
+                                ],
+                                ans: 1,
+                                fact: 'Benar! Ikan di sungai bisa sakit kalau airnya kotor.'
+                            },
+                            {
+                                q: 'Bobo menemukan bungkus permen di taman. Apa yang Bobo lakukan?',
+                                opts: [
+                                    { key: 'throw_bush', label: 'Lempar ke semak' },
+                                    { key: 'throw_bin', label: 'Buang ke tempat sampah' },
+                                    { key: 'under_chair', label: 'Taruh bawah kursi' }
+                                ],
+                                ans: 1,
+                                fact: 'Hebat! Bungkus permen dimasukkan ke tempat sampah.'
+                            },
+                            {
+                                q: 'Mana taman yang bersih?',
+                                opts: [
+                                    { key: 'park_dirty', label: 'Taman penuh sampah' },
+                                    { key: 'gutter_dirty', label: 'Selokan kotor' },
+                                    { key: 'park_clean', label: 'Taman bersih & hijau' }
+                                ],
+                                ans: 2,
+                                fact: 'Hore! Taman yang bersih dan hijau bikin kita senang.'
+                            }
+                        ]
+                    },
+                    {
+                        levelNum: 2,
+                        globalNum: 2,
+                        id: 'sampah-2',
+                        title: 'Pilah dan Kurangi Sampah',
+                        introSpeech: 'Hebat! Sekarang ayo belajar memilah sampah dan mengurangi plastik!',
+                        sticker: { id: 'stk-2', emoji: '♻️', name: 'Jagoan Pilah Sampah' },
+                        videoTitle: 'Tiga Tempat Sampah Bobo',
+                        videoScenes: [
+                            { emoji: '🍎🍃➡️🟢', text: 'Sisa makanan dan daun masuk ke tempat sampah hijau.' },
+                            { emoji: '🧴🥫➡️🔵', text: 'Botol plastik dan kaleng masuk ke tempat sampah biru.' },
+                            { emoji: '🧴✨🪴', text: 'Botol bekas bisa disulap jadi pot bunga cantik!' },
+                            { emoji: '👜🥤', text: 'Bawa tas kain dan botol minum sendiri agar sampah berkurang.' }
+                        ],
+                        songTitle: 'Lagu: Pilah, Pilah, Pilah',
+                        songLines: [
+                            { emoji: '🍃🍎🟢', lyric: 'Daun dan apel, ke tempat hijau' },
+                            { emoji: '🧴🥫🔵', lyric: 'Botol dan kaleng, ke tempat biru' },
+                            { emoji: '♻️🤝', lyric: 'Pilah, pilah, pilah bersama' },
+                            { emoji: '🌍💚', lyric: 'Sampah sedikit, Bumi senang!' }
+                        ],
+                        quizzes: [
+                            {
+                                q: 'Sisa apel masuk ke tempat sampah yang mana?',
+                                opts: [
+                                    { key: 'bin_leaf', label: 'Tempat daun (Hijau)' },
+                                    { key: 'bin_bottle', label: 'Tempat botol (Biru)' },
+                                    { key: 'bin_paper', label: 'Tempat kertas (Kuning)' }
+                                ],
+                                ans: 0,
+                                fact: 'Tepat! Sisa apel dan daun masuk tempat sampah hijau.'
+                            },
+                            {
+                                q: 'Botol plastik bekas masuk ke tempat sampah yang mana?',
+                                opts: [
+                                    { key: 'bin_leaf', label: 'Tempat daun' },
+                                    { key: 'bin_bottle', label: 'Tempat botol' },
+                                    { key: 'flower_pot', label: 'Pot bunga' }
+                                ],
+                                ans: 1,
+                                fact: 'Bagus! Botol plastik masuk ke tempat sampah botol.'
+                            },
+                            {
+                                q: 'Botol bekas bisa disulap jadi apa?',
+                                opts: [
+                                    { key: 'shoe', label: 'Sepatu' },
+                                    { key: 'bread', label: 'Roti' },
+                                    { key: 'flower_pot', label: 'Pot bunga' }
+                                ],
+                                ans: 2,
+                                fact: 'Kreatif! Botol bekas bisa jadi pot bunga yang indah.'
+                            },
+                            {
+                                q: 'Mana yang membantu mengurangi sampah plastik?',
+                                opts: [
+                                    { key: 'cloth_bag', label: 'Tas kain belanja' },
+                                    { key: 'plastic_bag', label: 'Kantong plastik baru' },
+                                    { key: 'single_bottle', label: 'Botol sekali pakai' }
+                                ],
+                                ans: 0,
+                                fact: 'Mantap! Tas kain bisa dipakai berulang kali.'
+                            },
+                            {
+                                q: 'Kertas bekas yang masih kosong sebaiknya apa?',
+                                opts: [
+                                    { key: 'gutter_dirty', label: 'Dibuang ke selokan' },
+                                    { key: 'draw_paper', label: 'Dipakai menggambar' },
+                                    { key: 'throw_street', label: 'Dilempar ke jalan' }
+                                ],
+                                ans: 1,
+                                fact: 'Pintar! Kertas kosongnya bisa dipakai menggambar lagi.'
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'air',
+                number: 2,
+                title: 'Pulau Air',
+                setting: 'Desa dan Sungai',
+                icon: '💧',
+                color: 'from-sky-400 to-blue-500',
+                videoFile: 'lagu_air.mp4',
+                levels: [
+                    {
+                        levelNum: 1,
+                        globalNum: 1,
+                        id: 'air-1',
+                        title: 'Air Bersih untuk Semua',
+                        introSpeech: 'Selamat datang di Desa dan Sungai! Ayo mengenal air bersih dan manfaatnya!',
+                        sticker: { id: 'stk-3', emoji: '💧', name: 'Sahabat Air Jernih' },
+                        videoTitle: 'Air untuk Semua',
+                        videoScenes: [
+                            { emoji: '🌧️☁️', text: 'Hujan turun dari awan membasahi Bumi.' },
+                            { emoji: '🏞️🌊', text: 'Air hujan mengalir ke sungai yang jernih.' },
+                            { emoji: '🥛🛁🧼', text: 'Kita butuh air bersih untuk minum, mandi, dan cuci tangan.' },
+                            { emoji: '🌺🐟💧', text: 'Tumbuhan dan ikan juga butuh air bersih supaya hidup.' },
+                            { emoji: '🤢🦠', text: 'Air yang kotor bisa membuat kita dan ikan sakit.' }
+                        ],
+                        songTitle: 'Lagu: Tetes Air',
+                        songLines: [
+                            { emoji: '🌧️💧', lyric: 'Tes tes tes, air dari awan' },
+                            { emoji: '🏞️🐟', lyric: 'Sungai jernih, ikan berenang' },
+                            { emoji: '🧼🙌', lyric: 'Cuci tangan, bersih sehat' },
+                            { emoji: '💙🌍', lyric: 'Air bersih, sayang semua!' }
+                        ],
+                        quizzes: [
+                            {
+                                q: 'Air mana yang boleh kita minum?',
+                                opts: [
+                                    { key: 'dirty_water', label: 'Air keruh kotor' },
+                                    { key: 'clean_glass', label: 'Air jernih di gelas' },
+                                    { key: 'puddle', label: 'Air genangan' }
+                                ],
+                                ans: 1,
+                                fact: 'Betul! Kita hanya minum air jernih dan bersih.'
+                            },
+                            {
+                                q: 'Dari mana datangnya air hujan?',
+                                opts: [
+                                    { key: 'rain_cloud', label: 'Dari awan' },
+                                    { key: 'chair', label: 'Dari kursi' },
+                                    { key: 'lamp', label: 'Dari lampu' }
+                                ],
+                                ans: 0,
+                                fact: 'Tepat! Hujan turun dari awan di langit.'
+                            },
+                            {
+                                q: 'Kapan kita mencuci tangan?',
+                                opts: [
+                                    { key: 'wash_before_eat', label: 'Sebelum makan' },
+                                    { key: 'sleeping', label: 'Saat tidur' },
+                                    { key: 'cycling', label: 'Saat naik sepeda' }
+                                ],
+                                ans: 0,
+                                fact: 'Bagus! Cuci tangan sebelum makan agar kuman hilang.'
+                            },
+                            {
+                                q: 'Siapa yang butuh air supaya hidup?',
+                                opts: [
+                                    { key: 'rock', label: 'Batu' },
+                                    { key: 'watered_flower', label: 'Bunga yang disiram' },
+                                    { key: 'toy_car', label: 'Boneka mainan' }
+                                ],
+                                ans: 1,
+                                fact: 'Benar! Bunga dan tumbuhan butuh disiram air.'
+                            },
+                            {
+                                q: 'Mana sungai yang sehat?',
+                                opts: [
+                                    { key: 'river_dirty', label: 'Sungai penuh sampah' },
+                                    { key: 'dry_river', label: 'Sungai kering' },
+                                    { key: 'clean_river_fish', label: 'Sungai jernih berikan' }
+                                ],
+                                ans: 2,
+                                fact: 'Hore! Sungai jernih tempat ikan berenang gembira.'
+                            }
+                        ]
+                    },
+                    {
+                        levelNum: 2,
+                        globalNum: 2,
+                        id: 'air-2',
+                        title: 'Hemat Air',
+                        introSpeech: 'Ayo belajar cara menghemat air bersama Bobo!',
+                        sticker: { id: 'stk-4', emoji: '🚰', name: 'Penjaga Tetes Air' },
+                        videoTitle: 'Bobo Menutup Keran',
+                        videoScenes: [
+                            { emoji: '🪥🚰🛑', text: 'Saat menyikat gigi, Bobo menutup keran air.' },
+                            { emoji: '💧👩‍👧', text: 'Kalau ada keran bocor, Bobo lapor ke orang dewasa.' },
+                            { emoji: '🫖🌱', text: 'Bobo menyiram tanaman memakai gembor kecil.' },
+                            { emoji: '🌧️🪣', text: 'Saat hujan turun, Bobo menampung air hujan dalam ember.' }
+                        ],
+                        songTitle: 'Lagu: Tutup Kerannya',
+                        songLines: [
+                            { emoji: '🪥🛑', lyric: 'Sikat gigi, tutup keran' },
+                            { emoji: '🧼🛑', lyric: 'Cuci tangan, tutup keran' },
+                            { emoji: '💧👍', lyric: 'Air hemat, air cukup' },
+                            { emoji: '🐟😊', lyric: 'Ikan senang, kita senang!' }
+                        ],
+                        quizzes: [
+                            {
+                                q: 'Saat menyikat gigi, keran sebaiknya bagaimana?',
+                                opts: [
+                                    { key: 'tap_open', label: 'Mengalir terus' },
+                                    { key: 'tap_closed', label: 'Ditutup' },
+                                    { key: 'tap_wide', label: 'Dibuka lebar' }
+                                ],
+                                ans: 1,
+                                fact: 'Pintar! Tutup keran saat menyikat gigi agar air tidak terbuang.'
+                            },
+                            {
+                                q: 'Mana cara menyiram tanaman yang hemat air?',
+                                opts: [
+                                    { key: 'hose_splash', label: 'Selang deras' },
+                                    { key: 'watering_can', label: 'Gembor kecil' },
+                                    { key: 'big_bucket_splash', label: 'Diguyur ember besar' }
+                                ],
+                                ans: 1,
+                                fact: 'Betul! Memakai gembor membuat air pas untuk tanaman.'
+                            },
+                            {
+                                q: 'Keran bocor menetes. Apa yang Bobo lakukan?',
+                                opts: [
+                                    { key: 'tell_adult', label: 'Bilang orang dewasa' },
+                                    { key: 'ignore_leak', label: 'Dibiarkan saja' },
+                                    { key: 'play_water', label: 'Bermain air' }
+                                ],
+                                ans: 0,
+                                fact: 'Hebat! Orang dewasa bisa membantu memperbaiki keran bocor.'
+                            },
+                            {
+                                q: 'Saat hujan, ember bisa dipakai untuk apa?',
+                                opts: [
+                                    { key: 'bucket_rain', label: 'Menampung air hujan' },
+                                    { key: 'ball', label: 'Main bola' },
+                                    { key: 'bed', label: 'Tempat tidur' }
+                                ],
+                                ans: 0,
+                                fact: 'Tepat! Air hujan di ember bisa dipakai menyiram tanaman.'
+                            },
+                            {
+                                q: 'Mana anak yang hemat air?',
+                                opts: [
+                                    { key: 'scoop_bath', label: 'Mandi pakai gayung' },
+                                    { key: 'tap_open', label: 'Keran dibiarkan' },
+                                    { key: 'tap_wide', label: 'Buka semua keran' }
+                                ],
+                                ans: 0,
+                                fact: 'Bagus! Mandi pakai gayung secukupnya menghemat banyak air.'
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'pohon',
+                number: 3,
+                title: 'Pulau Pohon',
+                setting: 'Hutan Mini',
+                icon: '🌳',
+                color: 'from-emerald-400 to-green-600',
+                videoFile: 'lagu_pohon.mp4',
+                levels: [
+                    {
+                        levelNum: 1,
+                        globalNum: 1,
+                        id: 'pohon-1',
+                        title: 'Pohon Sahabat Kita',
+                        introSpeech: 'Selamat datang di Hutan Mini! Ayo mengenal apa saja yang pohon berikan untuk kita!',
+                        sticker: { id: 'stk-5', emoji: '🌳', name: 'Sahabat Pohon Rindang' },
+                        videoTitle: 'Pohon Sahabat Bobo',
+                        videoScenes: [
+                            { emoji: '☀️🥵🌳', text: 'Saat matahari terik, Bobo berteduh di bawah pohon rindang.' },
+                            { emoji: '🐦🪺🌿', text: 'Burung-burung kecil membuat sarang di dahan pohon.' },
+                            { emoji: '🍎🍃💨', text: 'Pohon memberi buah yang enak dan udara yang segar.' },
+                            { emoji: '🌲🦌🐿️', text: 'Hutan yang hijau menjadi rumah bagi banyak hewan.' }
+                        ],
+                        songTitle: 'Lagu: Pohon Hijau',
+                        songLines: [
+                            { emoji: '🍃👋', lyric: 'Daun hijau, melambai-lambai' },
+                            { emoji: '🐦🎶', lyric: 'Burung kecil bernyanyi' },
+                            { emoji: '🌳🍎', lyric: 'Pohon teduh, pohon buah' },
+                            { emoji: '💚🐢', lyric: 'Pohon sahabatku!' }
+                        ],
+                        quizzes: [
+                            {
+                                q: 'Mana yang berasal dari pohon?',
+                                opts: [
+                                    { key: 'apple', label: 'Buah apel' },
+                                    { key: 'shoe', label: 'Sepatu' },
+                                    { key: 'toy_car', label: 'Boneka' }
+                                ],
+                                ans: 0,
+                                fact: 'Betul! Apel tumbuh segar di pohon.'
+                            },
+                            {
+                                q: 'Siapa yang tinggal di pohon?',
+                                opts: [
+                                    { key: 'fish', label: 'Ikan' },
+                                    { key: 'bird', label: 'Burung' },
+                                    { key: 'cow', label: 'Sapi' }
+                                ],
+                                ans: 1,
+                                fact: 'Tepat! Burung bersarang di dahan pohon.'
+                            },
+                            {
+                                q: 'Saat panas, di mana kita berteduh?',
+                                opts: [
+                                    { key: 'street_pole', label: 'Tiang jalan' },
+                                    { key: 'shady_tree', label: 'Pohon rindang' },
+                                    { key: 'bare_roof', label: 'Atap kosong' }
+                                ],
+                                ans: 1,
+                                fact: 'Sejuk! Pohon rindang melindungi kita dari panas matahari.'
+                            },
+                            {
+                                q: 'Di mana udaranya segar?',
+                                opts: [
+                                    { key: 'cough_smoke', label: 'Di tengah asap' },
+                                    { key: 'fresh_park', label: 'Di taman hijau' },
+                                    { key: 'dusty_road', label: 'Di jalan berdebu' }
+                                ],
+                                ans: 1,
+                                fact: 'Benar! Banyak pohon membuat udara bersih dan segar.'
+                            },
+                            {
+                                q: 'Mana hutan yang sehat?',
+                                opts: [
+                                    { key: 'barren_forest', label: 'Hutan gundul' },
+                                    { key: 'burning_forest', label: 'Hutan terbakar' },
+                                    { key: 'lush_forest', label: 'Hutan hijau lebat' }
+                                ],
+                                ans: 2,
+                                fact: 'Hore! Hutan hijau lebat membuat Bumi sejuk.'
+                            }
+                        ]
+                    },
+                    {
+                        levelNum: 2,
+                        globalNum: 2,
+                        id: 'pohon-2',
+                        title: 'Menanam dan Merawat Pohon',
+                        introSpeech: 'Ayo belajar cara menanam biji dan merawat pohon supaya hutan tetap hijau!',
+                        sticker: { id: 'stk-6', emoji: '🌱', name: 'Penanam Tunas Harapan' },
+                        videoTitle: 'Biji Kecil Bobo',
+                        videoScenes: [
+                            { emoji: '🫘🕳️', text: 'Bobo menanam biji kecil ke dalam tanah.' },
+                            { emoji: '🫖☀️', text: 'Bobo menyiramnya tiap pagi dan memberinya sinar matahari.' },
+                            { emoji: '🌱✨', text: 'Tunas hijau kecil pun mulai muncul!' },
+                            { emoji: '🌳🌍', text: 'Tunas tumbuh menjadi pohon besar. Hutan butuh kita menanam!' }
+                        ],
+                        songTitle: 'Lagu: Tanam, Siram, Tumbuh',
+                        songLines: [
+                            { emoji: '🫘🌱', lyric: 'Tanam bijinya, tanam bijinya' },
+                            { emoji: '🫖💧', lyric: 'Siram airnya, siram airnya' },
+                            { emoji: '☀️😊', lyric: 'Matahari bersinar hangat' },
+                            { emoji: '🌳🎉', lyric: 'Tumbuh, tumbuh, jadi pohon!' }
+                        ],
+                        quizzes: [
+                            {
+                                q: 'Pohon bisa mulai tumbuh dari apa?',
+                                opts: [
+                                    { key: 'rock', label: 'Batu' },
+                                    { key: 'seed', label: 'Biji' },
+                                    { key: 'toy', label: 'Mainan robot' }
+                                ],
+                                ans: 1,
+                                fact: 'Pintar! Dari biji kecil bisa tumbuh pohon besar.'
+                            },
+                            {
+                                q: 'Tanaman butuh apa supaya tumbuh?',
+                                opts: [
+                                    { key: 'water_and_sun', label: 'Air dan matahari' },
+                                    { key: 'tv_chair', label: 'Televisi' },
+                                    { key: 'shoe_hat', label: 'Topi dan sepatu' }
+                                ],
+                                ans: 0,
+                                fact: 'Betul! Tanaman butuh air dan sinar matahari.'
+                            },
+                            {
+                                q: 'Mana yang tumbuh pertama dari biji?',
+                                opts: [
+                                    { key: 'big_tree_fruit', label: 'Pohon besar' },
+                                    { key: 'bloom_flower', label: 'Bunga mekar' },
+                                    { key: 'tiny_sprout', label: 'Tunas kecil' }
+                                ],
+                                ans: 2,
+                                fact: 'Tepat! Tunas kecil muncul lebih dulu dari biji.'
+                            },
+                            {
+                                q: 'Mana anak yang merawat tanaman?',
+                                opts: [
+                                    { key: 'child_water_plant', label: 'Menyiram tanaman' },
+                                    { key: 'step_plant', label: 'Menginjak tanaman' },
+                                    { key: 'pull_plant', label: 'Mencabut tanaman' }
+                                ],
+                                ans: 0,
+                                fact: 'Hebat! Menyiram tanaman bikin tanaman tumbuh subur.'
+                            },
+                            {
+                                q: 'Apa yang bisa kita lakukan supaya hutan tetap hijau?',
+                                opts: [
+                                    { key: 'plant_new_tree', label: 'Menanam pohon baru' },
+                                    { key: 'cut_trees', label: 'Menebang pohon' },
+                                    { key: 'burning_forest', label: 'Membakar hutan' }
+                                ],
+                                ans: 0,
+                                fact: 'Hore! Menanam pohon baru menjaga Bumi tetap hijau.'
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'listrik',
+                number: 4,
+                title: 'Pulau Listrik',
+                setting: 'Rumah Bobo',
+                icon: '💡',
+                color: 'from-yellow-400 to-amber-500',
+                videoFile: 'lagu_listrik.mp4',
+                levels: [
+                    {
+                        levelNum: 1,
+                        globalNum: 1,
+                        id: 'listrik-1',
+                        title: 'Listrik Membantu Kita',
+                        introSpeech: 'Selamat datang di Rumah Bobo! Ayo mengenal alat listrik dan cara aman di rumah!',
+                        sticker: { id: 'stk-7', emoji: '💡', name: 'Anak Cerdas Aman Listrik' },
+                        videoTitle: 'Listrik di Rumah Bobo',
+                        videoScenes: [
+                            { emoji: '🌙💡', text: 'Lampu menerangi rumah Bobo saat malam tiba.' },
+                            { emoji: '🌀💨', text: 'Kipas angin berputar membuat ruangan sejuk.' },
+                            { emoji: '🧊🥛🍎', text: 'Kulkas menyimpan makanan dan minuman tetap segar.' },
+                            { emoji: '🔌👨‍👩‍👧🛑', text: 'Listrik mengalir lewat kabel. Colokan hanya boleh dipegang orang dewasa!' }
+                        ],
+                        songTitle: 'Lagu: Lampu Menyala',
+                        songLines: [
+                            { emoji: '💡✨', lyric: 'Klik, lampu menyala' },
+                            { emoji: '🌀😊', lyric: 'Kipas berputar, sejuk sekali' },
+                            { emoji: '⚡🤝', lyric: 'Listrik teman yang baik' },
+                            { emoji: '🔌🙅', lyric: 'Tapi colokan, jangan kupegang!' }
+                        ],
+                        quizzes: [
+                            {
+                                q: 'Mana yang memakai listrik?',
+                                opts: [
+                                    { key: 'ball', label: 'Bola' },
+                                    { key: 'lamp', label: 'Lampu' },
+                                    { key: 'book', label: 'Buku' }
+                                ],
+                                ans: 1,
+                                fact: 'Betul! Lampu menyala menggunakan energi listrik.'
+                            },
+                            {
+                                q: 'Siapa yang boleh memasang colokan?',
+                                opts: [
+                                    { key: 'kid_small', label: 'Anak kecil' },
+                                    { key: 'cat', label: 'Kucing' },
+                                    { key: 'adult', label: 'Orang dewasa' }
+                                ],
+                                ans: 2,
+                                fact: 'Aman! Hanya orang dewasa yang boleh memegang colokan.'
+                            },
+                            {
+                                q: 'Alat apa yang membuat kita sejuk?',
+                                opts: [
+                                    { key: 'lamp', label: 'Lampu' },
+                                    { key: 'fan', label: 'Kipas angin' },
+                                    { key: 'radio', label: 'Radio' }
+                                ],
+                                ans: 1,
+                                fact: 'Sejuk! Kipas angin menggerakkan udara di kamar.'
+                            },
+                            {
+                                q: 'Mana yang menyimpan makanan supaya dingin?',
+                                opts: [
+                                    { key: 'wardrobe', label: 'Lemari baju' },
+                                    { key: 'bookshelf', label: 'Rak buku' },
+                                    { key: 'fridge', label: 'Kulkas' }
+                                ],
+                                ans: 2,
+                                fact: 'Tepat! Kulkas menjaga makanan tetap dingin dan awet.'
+                            },
+                            {
+                                q: 'Listrik mengalir lewat apa?',
+                                opts: [
+                                    { key: 'cable', label: 'Kabel' },
+                                    { key: 'water_pipe', label: 'Pipa air' },
+                                    { key: 'rope', label: 'Tali' }
+                                ],
+                                ans: 0,
+                                fact: 'Pintar! Listrik mengalir di dalam kabel.'
+                            }
+                        ]
+                    },
+                    {
+                        levelNum: 2,
+                        globalNum: 2,
+                        id: 'listrik-2',
+                        title: 'Hemat Listrik',
+                        introSpeech: 'Sekarang ayo bantu Bobo menghemat listrik di rumah!',
+                        sticker: { id: 'stk-8', emoji: '☀️', name: 'Pahlawan Hemat Energi' },
+                        videoTitle: 'Bobo Mematikan Lampu',
+                        videoScenes: [
+                            { emoji: '🚶💡📴', text: 'Bobo mematikan lampu saat keluar dari kamar.' },
+                            { emoji: '☀️🪟', text: 'Siang hari yang terang, Bobo membuka jendela.' },
+                            { emoji: '📺🛑', text: 'Selesai menonton, TV dimatikan supaya tidak boros.' },
+                            { emoji: '🏠☀️🔋', text: 'Atap rumah Bobo punya panel surya yang memakai cahaya matahari.' }
+                        ],
+                        songTitle: 'Lagu: Klik, Matikan',
+                        songLines: [
+                            { emoji: '🚶📴', lyric: 'Keluar kamar, klik matikan' },
+                            { emoji: '☀️🪟', lyric: 'Siang hari, buka jendela' },
+                            { emoji: '⚡🌍', lyric: 'Listrik hemat, bumi sehat' },
+                            { emoji: '☀️🙏', lyric: 'Matahari, terima kasih!' }
+                        ],
+                        quizzes: [
+                            {
+                                q: 'Saat keluar kamar, lampu sebaiknya bagaimana?',
+                                opts: [
+                                    { key: 'lamp_on', label: 'Tetap menyala' },
+                                    { key: 'lamp_off', label: 'Dimatikan' },
+                                    { key: 'many_lamps', label: 'Nyalakan semua' }
+                                ],
+                                ans: 1,
+                                fact: 'Hebat! Matikan lampu saat kamar tidak dipakai.'
+                            },
+                            {
+                                q: 'Siang hari yang terang, apa yang kita lakukan?',
+                                opts: [
+                                    { key: 'many_lamps', label: 'Nyalakan lampu' },
+                                    { key: 'closed_window', label: 'Tutup jendela' },
+                                    { key: 'open_window_sun', label: 'Membuka jendela' }
+                                ],
+                                ans: 2,
+                                fact: 'Betul! Cahaya matahari gratis dan menerangi rumah.'
+                            },
+                            {
+                                q: 'Selesai menonton, TV sebaiknya bagaimana?',
+                                opts: [
+                                    { key: 'tv_off', label: 'Dimatikan' },
+                                    { key: 'lamp_on', label: 'Dibiarkan nyala' },
+                                    { key: 'tv_loud', label: 'Dikeraskan suaranya' }
+                                ],
+                                ans: 0,
+                                fact: 'Tepat! Matikan TV kalau sudah selesai ditonton.'
+                            },
+                            {
+                                q: 'Mana yang memakai cahaya matahari untuk membuat listrik?',
+                                opts: [
+                                    { key: 'fridge', label: 'Kulkas' },
+                                    { key: 'solar_panel', label: 'Panel surya' },
+                                    { key: 'desk_lamp', label: 'Sofa' }
+                                ],
+                                ans: 1,
+                                fact: 'Keren! Panel surya mengubah sinar matahari jadi listrik.'
+                            },
+                            {
+                                q: 'Mana anak yang hemat listrik?',
+                                opts: [
+                                    { key: 'fan_off_leave', label: 'Matikan alat saat keluar' },
+                                    { key: 'tv_loud', label: 'TV menyala terus' },
+                                    { key: 'many_lamps', label: 'Semua lampu menyala' }
+                                ],
+                                ans: 0,
+                                fact: 'Pintar! Mematikan alat saat keluar kamar menghemat listrik.'
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'transportasi',
+                number: 5,
+                title: 'Pulau Transportasi',
+                setting: 'Kota Kecil',
+                icon: '🚲',
+                color: 'from-violet-400 to-purple-600',
+                videoFile: 'lagu_transportasi.mp4',
+                levels: [
+                    {
+                        levelNum: 1,
+                        globalNum: 1,
+                        id: 'transportasi-1',
+                        title: 'Kendaraan di Sekitar Kita',
+                        introSpeech: 'Selamat datang di Kota Kecil! Ayo mengenal berbagai jenis kendaraan!',
+                        sticker: { id: 'stk-9', emoji: '🚌', name: 'Penjelajah Kota Kecil' },
+                        videoTitle: 'Kota Kecil Bobo',
+                        videoScenes: [
+                            { emoji: '🚗🚌🚲', text: 'Di darat ada mobil, bus, dan sepeda yang melaju.' },
+                            { emoji: '🚢🌊', text: 'Di air ada kapal yang berlayar menyeberangi laut.' },
+                            { emoji: '✈️☁️', text: 'Di udara ada pesawat yang terbang tinggi di langit.' },
+                            { emoji: '🚗💨', text: 'Sebagian kendaraan mengeluarkan asap dari knalpotnya.' }
+                        ],
+                        songTitle: 'Lagu: Ayo Naik',
+                        songLines: [
+                            { emoji: '🚌💨', lyric: 'Bus berjalan, brum brum brum' },
+                            { emoji: '🚢🌊', lyric: 'Kapal berlayar, tut tut tut' },
+                            { emoji: '✈️☁️', lyric: 'Pesawat terbang tinggi sekali' },
+                            { emoji: '🚲🔔', lyric: 'Sepeda kayuh, kring kring kring!' }
+                        ],
+                        quizzes: [
+                            {
+                                q: 'Mana yang berjalan di air?',
+                                opts: [
+                                    { key: 'car', label: 'Mobil' },
+                                    { key: 'bicycle', label: 'Sepeda' },
+                                    { key: 'ship', label: 'Kapal' }
+                                ],
+                                ans: 2,
+                                fact: 'Betul! Kapal berlayar di atas air.'
+                            },
+                            {
+                                q: 'Mana yang terbang di langit?',
+                                opts: [
+                                    { key: 'airplane', label: 'Pesawat' },
+                                    { key: 'bus', label: 'Bus' },
+                                    { key: 'pedicab', label: 'Becak' }
+                                ],
+                                ans: 0,
+                                fact: 'Tepat! Pesawat terbang tinggi di angkasa.'
+                            },
+                            {
+                                q: 'Mana yang digerakkan dengan mengayuh?',
+                                opts: [
+                                    { key: 'car', label: 'Mobil' },
+                                    { key: 'bicycle', label: 'Sepeda' },
+                                    { key: 'ship', label: 'Kapal' }
+                                ],
+                                ans: 1,
+                                fact: 'Sehat! Sepeda dikayuh memakai kaki kita.'
+                            },
+                            {
+                                q: 'Mana yang bisa membawa banyak orang?',
+                                opts: [
+                                    { key: 'bicycle', label: 'Sepeda' },
+                                    { key: 'scooter', label: 'Skuter' },
+                                    { key: 'bus', label: 'Bus' }
+                                ],
+                                ans: 2,
+                                fact: 'Benar! Bus besar bisa mengangkut banyak penumpang.'
+                            },
+                            {
+                                q: 'Mana kendaraan yang mengeluarkan asap?',
+                                opts: [
+                                    { key: 'bicycle', label: 'Sepeda' },
+                                    { key: 'rowboat', label: 'Perahu dayung' },
+                                    { key: 'smoky_car', label: 'Mobil berasap' }
+                                ],
+                                ans: 2,
+                                fact: 'Tepat! Mobil bermesin mengeluarkan asap.'
+                            }
+                        ]
+                    },
+                    {
+                        levelNum: 2,
+                        globalNum: 2,
+                        id: 'transportasi-2',
+                        title: 'Kendaraan yang Ramah Bumi',
+                        introSpeech: 'Ayo pilih cara bepergian yang ramah Bumi supaya langit tetap biru!',
+                        sticker: { id: 'stk-10', emoji: '🚲', name: 'Juara Langit Biru' },
+                        videoTitle: 'Bobo Berangkat Sekolah',
+                        videoScenes: [
+                            { emoji: '🚶‍♂️🏫', text: 'Kalau sekolah dekat, Bobo berjalan kaki dengan gembira.' },
+                            { emoji: '🚌👧👦', text: 'Bobo juga naik bus bersama teman-teman agar asap berkurang.' },
+                            { emoji: '🚲🛵⚡', text: 'Sepeda dan kendaraan listrik tidak mengeluarkan asap.' },
+                            { emoji: '☀️🌤️🌍', text: 'Langit jadi biru cerah kalau asap di jalan sedikit!' }
+                        ],
+                        songTitle: 'Lagu: Jalan Kaki Sehat',
+                        songLines: [
+                            { emoji: '🚶‍♂️💪', lyric: 'Jalan kaki, kaki sehat' },
+                            { emoji: '🚌👧👦', lyric: 'Naik bus, bareng-bareng' },
+                            { emoji: '☀️🌤️', lyric: 'Langit biru, awan putih' },
+                            { emoji: '🌍🥳', lyric: 'Bumi bersih, hore!' }
+                        ],
+                        quizzes: [
+                            {
+                                q: 'Sekolah dekat rumah. Cara apa yang paling sehat?',
+                                opts: [
+                                    { key: 'walking', label: 'Berjalan kaki' },
+                                    { key: 'car', label: 'Naik mobil' },
+                                    { key: 'motorbike', label: 'Naik motor' }
+                                ],
+                                ans: 0,
+                                fact: 'Sehat! Berjalan kaki menyehatkan tubuh dan tanpa asap.'
+                            },
+                            {
+                                q: 'Mana yang membawa banyak orang agar asap sedikit?',
+                                opts: [
+                                    { key: 'many_cars', label: 'Banyak mobil' },
+                                    { key: 'bus_friends', label: 'Satu bus bersama' },
+                                    { key: 'small_plane', label: 'Pesawat kecil' }
+                                ],
+                                ans: 1,
+                                fact: 'Pintar! Naik bus bersama mengurangi banyak asap mobil.'
+                            },
+                            {
+                                q: 'Mana kendaraan listrik yang tidak berasap?',
+                                opts: [
+                                    { key: 'smoky_car', label: 'Mobil berasap' },
+                                    { key: 'smoky_truck', label: 'Truk berasap' },
+                                    { key: 'electric_bike', label: 'Motor listrik' }
+                                ],
+                                ans: 2,
+                                fact: 'Hebat! Kendaraan listrik bersih dan tidak berasap.'
+                            },
+                            {
+                                q: 'Mana langit yang kotor karena asap?',
+                                opts: [
+                                    { key: 'blue_sky', label: 'Langit biru cerah' },
+                                    { key: 'black_smoke_sky', label: 'Langit penuh asap' },
+                                    { key: 'cloudy_sky', label: 'Langit berawan' }
+                                ],
+                                ans: 1,
+                                fact: 'Benar! Asap hitam membuat langit kotor.'
+                            },
+                            {
+                                q: 'Mana yang sehat untuk badan dan Bumi?',
+                                opts: [
+                                    { key: 'kid_cycling_park', label: 'Bersepeda di taman' },
+                                    { key: 'smoky_car', label: 'Mobil berasap' },
+                                    { key: 'motorbike', label: 'Motor di jalan ramai' }
+                                ],
+                                ans: 0,
+                                fact: 'Hore! Bersepeda membuat badan kuat dan Bumi bersih.'
+                            }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        /* =========================================================================
+           5. STATE GAME & PENYIMPANAN LOKAL
+           ========================================================================= */
+        const STORAGE_KEY = 'jaga_bumi_bobo_v2';
+
+        let gameState = {
+            screen: 'splash',
+            playerName: 'Teman Bobo',
+           playerAvatar: 'popi',
+            showCardLabels: true,
+            completedLevels: {},
+            unlockedStickers: [],
+            sessionLevelsCompleted: 0,
+            currentMapIdx: 0,
+            currentLevelIdx: 0,
+            scene: 'A',
+            videoStep: 0,
+            songStep: 0,
+            quizOrder: [],
+            quizIndex: 0,
+            quizAttempts: 0,
+            firstTryCorrectCount: 0,
+            shuffledOptions: [],
+            quizLocked: false,
+            quizAnsweredCorrectly: false,
+            boboSpeechText: 'Pilih jawaban yang benar, ya!',
+            boboMood: 'think',
+            lastEarnedStars: 3
+        };
+
+        function loadProgress() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const saved = JSON.parse(raw);
+                    gameState.playerName = saved.playerName || 'Teman Bobo';
+                    gameState.playerAvatar = saved.playerAvatar || '🐢';
+                    gameState.completedLevels = saved.completedLevels || {};
+                    gameState.unlockedStickers = saved.unlockedStickers || [];
+                    if (typeof saved.showCardLabels === 'boolean') gameState.showCardLabels = saved.showCardLabels;
+                    if (saved.speechRate) AudioEngine.speechRate = saved.speechRate;
+                }
+            } catch (e) {}
+        }
+
+        function saveProgress() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    playerName: gameState.playerName,
+                    playerAvatar: gameState.playerAvatar,
+                    completedLevels: gameState.completedLevels,
+                    unlockedStickers: gameState.unlockedStickers,
+                    showCardLabels: gameState.showCardLabels,
+                    speechRate: AudioEngine.speechRate
+                }));
+            } catch (e) {}
+        }
+
+        function getTotalStars() {
+            return Object.values(gameState.completedLevels).reduce((a, b) => a + b, 0);
+        }
+
+        function getCompletedLevelCount() {
+            return Object.keys(gameState.completedLevels).length;
+        }
+
+       function updateHUD() {
+            const hud = document.getElementById('playerHud');
+            const spacer = document.getElementById('headerSpacer');
+            if (gameState.screen === 'splash' || gameState.screen === 'player') {
+                hud.classList.add('hidden');
+                hud.classList.remove('flex');
+                spacer.classList.remove('hidden');
+            } else {
+                hud.classList.remove('hidden');
+                hud.classList.add('flex');
+                spacer.classList.add('hidden');
+
+                const selectedAv = AVATARS.find(a => a.id === gameState.playerAvatar) || AVATARS[0];
+                const hudAvEl = document.getElementById('hudAvatar');
+                hudAvEl.innerHTML = `<img src="${selectedAv.img}" alt="${selectedAv.label}" class="w-7 h-7 sm:w-8 sm:h-8 object-contain rounded-full">`;
+
+                document.getElementById('hudName').textContent = gameState.playerName;
+                document.getElementById('hudStars').textContent = getTotalStars();
+            }
+        }
+
+        function spawnConfetti() {
+            const colors = ['#A3E635', '#FACC15', '#38BDF8', '#F472B6', '#FB923C'];
+            for (let i = 0; i < 36; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti-piece';
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.backgroundColor = colors[i % colors.length];
+                el.style.animationDelay = (Math.random() * 0.35) + 's';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 2600);
+            }
+        }
+
+        /* =========================================================================
+           6. KOMPONEN UI
+           ========================================================================= */
+        function renderTopLeftWoodBadge(levelTitleText, filledStars = 0) {
+            return `
+            <div class="wood-sign rounded-2xl px-4 py-2 inline-flex flex-col items-center shrink-0">
+                <span class="text-badge-level font-extrabold text-lg sm:text-2xl tracking-wide leading-none mb-1 z-10">
+                    ${levelTitleText}
+                </span>
+                <div class="flex items-center gap-1 text-xl sm:text-2xl z-10">
+                    ${[1, 2, 3].map(i => `
+                        <span class="${i <= filledStars ? 'drop-shadow' : 'opacity-40 grayscale brightness-50'}">⭐</span>
+                    `).join('')}
+                </div>
+            </div>`;
+        }
+
+        function renderTopCenterWoodBanner(text, onAudioClick = null) {
+            return `
+            <div onclick="${onAudioClick || ''}"
+                class="wood-sign rounded-3xl px-5 sm:px-8 py-3 sm:py-4 flex-1 flex items-center justify-center gap-3 text-center ${onAudioClick ? 'cursor-pointer active:scale-98' : ''}">
+                <h2 class="text-outline-blue font-extrabold text-xl sm:text-3xl leading-tight z-10">
+                    ${text}
+                </h2>
+                ${onAudioClick ? `
+                    <span class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-amber-400 border-2 border-white flex items-center justify-center text-xl sm:text-2xl shadow shrink-0 z-10">
+                        🔊
+                    </span>
+                ` : ''}
+            </div>`;
+        }
+
+        function renderBoboWithSpeechBubble(speechText, mood = 'think') {
+            return `
+            <div class="flex flex-col items-center sm:items-start shrink-0 relative">
+                <div class="speech-bubble px-4 py-2 mb-2 max-w-[190px] sm:max-w-[215px] text-center">
+                    <p id="boboBubbleText" class="text-xs sm:text-sm font-extrabold text-slate-800 leading-snug">
+                        ${speechText}
+                    </p>
+                </div>
+                <div id="boboMascotSlot" onclick="AudioEngine.playPop(); AudioEngine.speak(gameState.boboSpeechText)" class="cursor-pointer">
+                    ${renderChibiBoboSVG(mood, 'w-32 h-32 sm:w-44 sm:h-44')}
+                </div>
+            </div>`;
+        }
+
+        function renderBottomPillBar({ backAction, midLabel, midIcon, midAction, nextLabel, nextAction, nextDisabled = false }) {
+            return `
+            <div class="w-full grid grid-cols-3 gap-2.5 sm:gap-5 max-w-3xl mx-auto pt-2 z-20">
+                <button onclick="${backAction}"
+                    class="pill-btn pill-blue rounded-full py-2.5 sm:py-3.5 px-3 sm:px-6 flex items-center justify-center gap-2 text-white font-extrabold text-base sm:text-2xl">
+                    <span class="text-xl sm:text-2xl">🏠</span>
+                    <span class="text-outline-dark">Kembali</span>
+                </button>
+
+                <button onclick="${midAction}"
+                    class="pill-btn pill-purple rounded-full py-2.5 sm:py-3.5 px-3 sm:px-6 flex items-center justify-center gap-2 text-white font-extrabold text-base sm:text-2xl">
+                    <span class="text-xl sm:text-2xl">${midIcon}</span>
+                    <span class="text-outline-dark">${midLabel}</span>
+                </button>
+
+                <button onclick="${nextDisabled ? 'AudioEngine.playGentleTryAgain()' : nextAction}"
+                    class="pill-btn pill-green rounded-full py-2.5 sm:py-3.5 px-3 sm:px-6 flex items-center justify-center gap-2 text-white font-extrabold text-base sm:text-2xl ${nextDisabled ? 'opacity-60' : ''}">
+                    <span class="text-xl sm:text-2xl">▶️</span>
+                    <span class="text-outline-dark">${nextLabel}</span>
+                </button>
+            </div>`;
+        }
+
+        /* =========================================================================
+           7. RENDERER SETIAP LAYAR
+           ========================================================================= */
+        function navigateTo(screenName) {
+            AudioEngine.stopSpeech();
+            gameState.screen = screenName;
+            updateHUD();
+            renderApp();
+        }
+
+        function renderApp() {
+            const app = document.getElementById('appContainer');
+            switch (gameState.screen) {
+                case 'splash': renderSplashScreen(app); break;
+                case 'player': renderPlayerScreen(app); break;
+                case 'world': renderWorldMapScreen(app); break;
+                case 'levelSelect': renderLevelSelectScreen(app); break;
+                case 'songVideo': renderSongVideoScreen(app); break;
+                case 'playLevel': renderPlayLevelScreen(app); break;
+                case 'stickerAlbum': renderStickerAlbumScreen(app); break;
+            }
+        }
+
+        /* -------------------- LAYAR 1: LAYAR AWAL -------------------- */
+        function renderSplashScreen(container) {
+            container.innerHTML = `
+            <div class="flex-1 flex flex-col items-center justify-center text-center py-2 animate-bounce-in">
+                <div class="wood-sign rounded-[2rem] px-8 sm:px-14 py-6 sm:py-8 mb-5 max-w-2xl">
+                    <span class="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-extrabold px-4 py-1.5 rounded-full border-2 border-emerald-300 mb-3">
+                        🌍 GAME EDUKASI ANAK 5–6 TAHUN
+                    </span>
+                    <h1 class="text-4xl sm:text-6xl font-extrabold leading-snug tracking-wide">
+                        <span class="title-main-blue block">Jaga Bumi</span>
+                        <span class="title-main-green block mt-1">Bersama Bobo</span>
+                    </h1>
+                </div>
+
+                <div class="flex flex-col items-center my-1">
+                    <div class="speech-bubble px-6 py-2.5 mb-2">
+                        <p class="font-extrabold text-slate-700 text-sm sm:text-base">"Halo teman-teman! Ayo jaga Bumi bersama!"</p>
+                    </div>
+                    <div onclick="AudioEngine.playPop(); AudioEngine.speak('Halo teman-teman! Ayo jaga Bumi bersama!')" class="cursor-pointer">
+                        ${renderChibiBoboSVG('wave', 'w-44 h-44 sm:w-52 sm:h-52')}
+                    </div>
+                </div>
+
+                <button onclick="startFromSplash()"
+                    class="pill-btn pill-green mt-3 px-14 sm:px-20 py-4 sm:py-5 rounded-full text-white font-extrabold text-3xl sm:text-4xl flex items-center gap-4">
+                    <span>▶️</span>
+                    <span class="text-outline-dark">MAIN</span>
+                </button>
+            </div>`;
+
+            setTimeout(() => AudioEngine.speak('Halo teman-teman! Ayo jaga Bumi bersama!'), 300);
+        }
+
+        function startFromSplash() {
+            AudioEngine.init();
+            AudioEngine.playCorrect();
+            navigateTo('player');
+        }
+
+        /* -------------------- LAYAR 2: PILIH PEMAIN (GAMBAR PNG ASLI) -------------------- */
+      function renderPlayerScreen(container) {
+            const avatarCards = AVATARS.map(av => {
+                const selected = gameState.playerAvatar === av.id;
+                return `
+                <button type="button" onclick="selectPlayerAvatar('${av.id}', '${av.label}')"
+                    class="p-3 sm:p-4 rounded-3xl border-4 transition flex flex-col items-center justify-center bg-white shadow-md active:scale-95
+                    ${selected ? 'border-emerald-500 bg-emerald-50 scale-105 ring-4 ring-amber-300' : 'border-sky-200 hover:border-amber-300'}">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 mb-1.5 flex items-center justify-center overflow-hidden">
+                        <img src="${av.img}" alt="${av.label}" class="w-full h-full object-contain drop-shadow">
+                    </div>
+                    <span class="text-sm sm:text-base font-extrabold text-slate-700 tracking-wide">${av.label}</span>
+                </button>`;
+            }).join('');
+
+            container.innerHTML = `
+            <div class="flex-1 flex flex-col items-center justify-center w-full max-w-3xl mx-auto animate-bounce-in">
+                <div class="wood-sign rounded-3xl px-6 py-3 mb-4 text-center w-full">
+                    <h2 class="text-outline-blue text-2xl sm:text-3xl font-extrabold">Siapa yang Mau Main?</h2>
+                </div>
+
+                <div class="w-full bg-white/95 rounded-3xl p-5 border-4 border-amber-400 shadow-xl mb-4">
+                    <div class="grid grid-cols-3 gap-3.5 mb-4">
+                        ${avatarCards}
+                    </div>
+                    <div class="bg-sky-50 p-3 rounded-2xl border-2 border-sky-200">
+                        <label class="block text-xs font-bold text-sky-800 mb-1">Nama Pemain (diisi Guru / Orang Tua):</label>
+                        <input id="playerNameInput" type="text" value="${gameState.playerName}" placeholder="Ketik nama anak..."
+                            onchange="gameState.playerName = this.value.trim() || 'Teman Bobo'; saveProgress();"
+                            class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-sky-300 focus:border-emerald-500 outline-none font-extrabold text-slate-800">
+                    </div>
+                </div>
+
+                ${renderBottomPillBar({
+                    backAction: "AudioEngine.playPop(); navigateTo('splash')",
+                    midLabel: "Dengar",
+                    midIcon: "🔊",
+                    midAction: "AudioEngine.playPop(); AudioEngine.speak('Siapa yang mau main? Pilih gambar teman kesukaanmu!')",
+                    nextLabel: "Lanjut",
+                    nextAction: "confirmPlayerAndGoWorld()"
+                })}
+            </div>`;
+
+            AudioEngine.speak('Siapa yang mau main? Pilih gambar teman kesukaanmu!');
+        }
+
+        function selectPlayerAvatar(avatarId, label) {
+            AudioEngine.playPop();
+            gameState.playerAvatar = avatarId;
+            saveProgress();
+            renderApp();
+            AudioEngine.speak(label);
+        }
+
+        function confirmPlayerAndGoWorld() {
+            const input = document.getElementById('playerNameInput');
+            if (input && input.value.trim()) gameState.playerName = input.value.trim();
+            saveProgress();
+            AudioEngine.playCorrect();
+            navigateTo('world');
+        }
+
+        /* -------------------- LAYAR 3: PETA DUNIA (5 PULAU BERURUTAN + BUMI) -------------------- */
+        function renderEarthProgressSVG(completedCount) {
+            const stage = Math.min(10, Math.max(0, completedCount));
+            const landColors = ['#A16207', '#9A6B19', '#847824', '#65A30D', '#4D7C0F', '#22C55E', '#16A34A', '#15803D', '#10B981', '#059669', '#047857'];
+            const seaColors = ['#64748B', '#475569', '#0284C7', '#0EA5E9', '#0EA5E9', '#38BDF8', '#38BDF8', '#38BDF8', '#0284C7', '#0EA5E9', '#0284C7'];
+
+            return `
+            <div class="relative flex flex-col items-center">
+                <svg viewBox="0 0 220 220" class="w-36 h-36 sm:w-44 sm:h-44 drop-shadow-xl animate-float">
+                    <circle cx="110" cy="110" r="96" fill="${stage >= 5 ? 'rgba(163, 230, 53, 0.35)' : 'rgba(255,255,255,0.25)'}" />
+                    <circle cx="110" cy="110" r="80" fill="${seaColors[stage]}" stroke="#FFFFFF" stroke-width="5"/>
+                    <path d="M55 85 Q75 60 100 72 Q115 80 102 105 Q88 122 65 110 Z" fill="${landColors[stage]}"/>
+                    <path d="M122 68 Q152 65 162 92 Q165 118 140 124 Q120 115 122 68 Z" fill="${landColors[stage]}"/>
+                    <path d="M85 135 Q115 128 135 148 Q128 175 95 170 Q75 160 85 135 Z" fill="${landColors[stage]}"/>
+                    ${stage >= 1 ? `<text x="72" y="88" font-size="20">🌱</text>` : ''}
+                    ${stage >= 2 ? `<text x="132" y="96" font-size="24">🌳</text>` : ''}
+                    ${stage >= 3 ? `<text x="45" y="55" font-size="22">☁️</text>` : ''}
+                    ${stage >= 4 ? `<text x="98" y="156" font-size="20">🌻</text>` : ''}
+                    ${stage >= 5 ? `
+                        <circle cx="95" cy="108" r="4.5" fill="#1E293B"/>
+                        <circle cx="125" cy="108" r="4.5" fill="#1E293B"/>
+                        <path d="M98 120 Q110 132 122 120" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+                    ` : `
+                        <circle cx="95" cy="108" r="4" fill="#1E293B"/>
+                        <circle cx="125" cy="108" r="4" fill="#1E293B"/>
+                        <line x1="100" y1="122" x2="120" y2="122" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+                    `}
+                    ${stage >= 6 ? `<text x="148" y="62" font-size="20">🦋</text>` : ''}
+                    ${stage >= 7 ? `<text x="64" y="114" font-size="22">🌲</text>` : ''}
+                    ${stage >= 8 ? `<text x="122" y="158" font-size="20">🐇</text>` : ''}
+                    ${stage >= 9 ? `<text x="92" y="42" font-size="26">🌈</text>` : ''}
+                    ${stage >= 10 ? `<text x="95" y="24" font-size="26">👑</text>` : ''}
+                </svg>
+                <div class="wood-sign rounded-full px-4 py-1 text-badge-level text-xs sm:text-sm font-extrabold -mt-2">
+                    Bumi Hijau: ${stage}/10
+                </div>
+            </div>`;
+        }
+
+        function renderWorldMapScreen(container) {
+            const completedCount = getCompletedLevelCount();
+            const islandButtons = MAPS_DATA.map((m, idx) => {
+                const s1 = gameState.completedLevels[m.levels[0].id] || 0;
+                const s2 = gameState.completedLevels[m.levels[1].id] || 0;
+                const doneAll = s1 > 0 && s2 > 0;
+
+                const prevMap = idx > 0 ? MAPS_DATA[idx - 1] : null;
+                const isUnlocked = idx === 0 || (
+                    (gameState.completedLevels[prevMap.levels[0].id] || 0) > 0 &&
+                    (gameState.completedLevels[prevMap.levels[1].id] || 0) > 0
+                );
+
+                return `
+                <button type="button" onclick="${isUnlocked ? `openMap(${idx})` : `lockedIslandNotice(${m.number})`}"
+                    class="pill-btn ${isUnlocked ? `bg-gradient-to-b ${m.color} hover:scale-105 cursor-pointer` : 'bg-slate-400 opacity-85 cursor-not-allowed'} rounded-3xl p-3 sm:p-4 text-white flex flex-col items-center justify-center text-center shadow-lg transition">
+                    ${doneAll ? `<span class="absolute top-2 right-2 bg-emerald-500 border-2 border-white w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold shadow">✓</span>` : ''}
+                    ${!isUnlocked ? `<span class="absolute top-2 right-2 bg-slate-700 border-2 border-white w-7 h-7 rounded-full flex items-center justify-center text-xs shadow">🔒</span>` : ''}
+                    <span class="text-4xl sm:text-5xl mb-1 drop-shadow">${isUnlocked ? m.icon : '🔒'}</span>
+                    <span class="text-outline-dark font-extrabold text-sm sm:text-lg leading-tight">${m.number}. ${m.title}</span>
+                    <span class="text-[11px] bg-black/25 px-2.5 py-0.5 rounded-full mt-1 font-bold">
+                        ${isUnlocked ? `⭐ ${s1 + s2}/6` : `Selesaikan Pulau ${m.number - 1}`}
+                    </span>
+                </button>`;
+            });
+
+            const nextIsland = MAPS_DATA.find((m) =>
+                (gameState.completedLevels[m.levels[0].id] || 0) === 0 ||
+                (gameState.completedLevels[m.levels[1].id] || 0) === 0
+            );
+           const bannerPrompt = nextIsland
+                ? `Ayo jelajahi Pulau ${nextIsland.number}: ${nextIsland.title}!`
+                : `Hebat! Semua 5 Pulau sudah selesai!`;
+
+            container.innerHTML = `
+            <div class="flex-1 flex flex-col justify-between animate-bounce-in">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div class="wood-sign rounded-2xl px-5 py-2.5 flex-1 text-center">
+                        <h2 class="text-outline-blue text-xl sm:text-2xl font-extrabold">"${bannerPrompt}"</h2>
+                    </div>
+                    <button type="button" onclick="AudioEngine.playPop(); navigateTo('stickerAlbum')"
+                        class="pill-btn pill-amber px-4 py-2.5 rounded-2xl text-white font-extrabold text-sm sm:text-base flex items-center gap-2">
+                        <span class="text-xl">📒</span>
+                        <span class="text-outline-dark">Album (${gameState.unlockedStickers.length}/10)</span>
+                    </button>
+                </div>
+
+                <div class="my-auto">
+                    <div class="grid grid-cols-2 gap-3 sm:gap-6 max-w-lg mx-auto mb-2">
+                        ${islandButtons[0]}
+                        ${islandButtons[1]}
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 items-center gap-2 my-1">
+                        <div class="order-2 sm:order-1 max-w-[210px] w-full mx-auto">${islandButtons[4]}</div>
+                        <div class="order-1 sm:order-2 flex justify-center">${renderEarthProgressSVG(completedCount)}</div>
+                        <div class="order-3 max-w-[210px] w-full mx-auto">${islandButtons[2]}</div>
+                    </div>
+                    <div class="max-w-[220px] mx-auto mt-2">${islandButtons[3]}</div>
+                </div>
+
+                ${renderBottomPillBar({
+                    backAction: "AudioEngine.playPop(); navigateTo('player')",
+                    midLabel: "Dengar",
+                    midIcon: "🔊",
+                    midAction: `AudioEngine.playPop(); AudioEngine.speak('${bannerPrompt}')`,
+                    nextLabel: "Album",
+                    nextAction: "AudioEngine.playPop(); navigateTo('stickerAlbum')"
+                })}
+            </div>`;
+
+   if (completedCount === 10) {
+                spawnConfetti();
+            }
+            AudioEngine.speak(bannerPrompt);
+        }
+
+        function lockedIslandNotice(islandNum) {
+            AudioEngine.playGentleTryAgain();
+            AudioEngine.speak(`Selesaikan Pulau ${islandNum - 1} dulu ya supaya Pulau ${islandNum} terbuka!`);
+        }
+
+        function openMap(mapIdx) {
+            AudioEngine.playPop();
+            gameState.currentMapIdx = mapIdx;
+            navigateTo('levelSelect');
+        }
+
+        /* -------------------- LAYAR 4: PILIH LEVEL (2 PINTU) -------------------- */
+        /* -------------------- LAYAR 4: PILIH LAGU & LEVEL (3 KARTU SEJAJAR) -------------------- */
+        function renderLevelSelectScreen(container) {
+            const map = MAPS_DATA[gameState.currentMapIdx];
+            const l1 = map.levels[0];
+            const l2 = map.levels[1];
+            const l1Stars = gameState.completedLevels[l1.id] || 0;
+            const l2Stars = gameState.completedLevels[l2.id] || 0;
+            const l2Unlocked = l1Stars > 0;
+
+            container.innerHTML = `
+            <div class="flex-1 flex flex-col justify-between animate-bounce-in">
+                <div class="wood-sign rounded-3xl px-6 py-3 text-center max-w-3xl mx-auto w-full">
+                    <h2 class="text-outline-blue text-2xl sm:text-3xl font-extrabold">${map.icon} ${map.title} • ${map.setting}</h2>
+                </div>
+
+                <!-- 3 Kartu Sejajar: 1 Video Lagu Pulau, Pintu Level 1, Pintu Level 2 -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-5xl mx-auto w-full my-auto py-3">
+                    <!-- Kartu 1: Video Lagu Tunggal Per Pulau -->
+                    <button type="button" onclick="openIslandSongVideo()"
+                        class="choice-frame-C rounded-3xl p-2.5 text-center transition hover:scale-105 cursor-pointer">
+                        <div class="bg-white rounded-2xl p-4 sm:p-5 flex flex-col items-center h-full justify-between">
+                            <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-xs font-extrabold mb-2">
+                                🎵 LAGU PULAU
+                            </span>
+                            <div class="w-24 h-28 rounded-3xl bg-gradient-to-b from-purple-400 to-purple-600 border-4 border-purple-800 flex items-center justify-center mb-2 shadow-inner">
+                                <span class="text-5xl">🎬</span>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-extrabold text-slate-800 mb-1">Lagu ${map.title}</h3>
+                            <span class="text-xs font-bold text-purple-700 bg-purple-50 px-3 py-1 rounded-full border border-purple-200">
+                                ▶️ Putar Lagu
+                            </span>
+                        </div>
+                    </button>
+
+                    <!-- Kartu 2: Pintu Level 1 -->
+                    <button type="button" onclick="startLevel(${gameState.currentMapIdx}, 0)"
+                        class="choice-frame-B rounded-3xl p-2.5 text-center transition hover:scale-105 cursor-pointer">
+                        <div class="bg-white rounded-2xl p-4 sm:p-5 flex flex-col items-center h-full justify-between">
+                            <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-xs font-extrabold mb-2">
+                                LEVEL ${l1.globalNum} • MENGENAL
+                            </span>
+                            <div class="w-24 h-28 rounded-t-full bg-gradient-to-b from-emerald-400 to-emerald-600 border-4 border-emerald-800 flex items-center justify-center mb-2 shadow-inner">
+                                <span class="text-5xl">🚪</span>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-extrabold text-slate-800 mb-1 leading-snug">${l1.title}</h3>
+                            <div class="flex gap-1 text-2xl">
+                                ${[1,2,3].map(s => `<span>${s <= l1Stars ? '⭐' : '☆'}</span>`).join('')}
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Kartu 3: Pintu Level 2 -->
+                    <button type="button" onclick="${l2Unlocked ? `startLevel(${gameState.currentMapIdx}, 1)` : `lockedLevelNotice()`}"
+                        class="${l2Unlocked ? 'choice-frame-A hover:scale-105 cursor-pointer' : 'bg-slate-400 border-4 border-white opacity-85 cursor-not-allowed'} rounded-3xl p-2.5 text-center transition">
+                        <div class="bg-white rounded-2xl p-4 sm:p-5 flex flex-col items-center h-full justify-between">
+                            <span class="${l2Unlocked ? 'bg-sky-100 text-sky-800' : 'bg-slate-200 text-slate-600'} px-3 py-1 rounded-full text-xs font-extrabold mb-2">
+                                LEVEL ${l2.globalNum} • BERTINDAK
+                            </span>
+                            <div class="w-24 h-28 rounded-t-full ${l2Unlocked ? 'bg-gradient-to-b from-sky-400 to-blue-600 border-blue-800' : 'bg-slate-400 border-slate-600'} border-4 flex items-center justify-center mb-2 shadow-inner">
+                                <span class="text-5xl">${l2Unlocked ? '🚪' : '🔒'}</span>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-extrabold text-slate-800 mb-1 leading-snug">${l2.title}</h3>
+                            <div class="flex gap-1 text-2xl">
+                                ${[1,2,3].map(s => `<span>${s <= l2Stars ? '⭐' : '☆'}</span>`).join('')}
+                            </div>
+                        </div>
+                    </button>
+                </div>
+
+                ${renderBottomPillBar({
+                    backAction: "AudioEngine.playPop(); navigateTo('world')",
+                    midLabel: "Lagu",
+                    midIcon: "🎵",
+                    midAction: "openIslandSongVideo()",
+                    nextLabel: "Mulai Lv 1",
+                    nextAction: `startLevel(${gameState.currentMapIdx}, 0)`
+                })}
+            </div>`;
+
+            AudioEngine.speak(`Di ${map.title}, pilih video lagu atau masuk ke Pintu Level 1!`);
+        }
+
+        function lockedLevelNotice() {
+            AudioEngine.playGentleTryAgain();
+            AudioEngine.speak('Selesaikan Pintu 1 dulu ya supaya Pintu 2 terbuka!');
+        }
+
+        function openIslandSongVideo() {
+            AudioEngine.playPop();
+            navigateTo('songVideo');
+        }
+
+        /* -------------------- LAYAR VIDEO LAGU TUNGGAL PER PULAU -------------------- */
+        function renderSongVideoScreen(container) {
+            const map = MAPS_DATA[gameState.currentMapIdx];
+            const videoSrc = map.videoFile || '';
+
+            container.innerHTML = `
+            <div class="flex-1 flex flex-col justify-between animate-bounce-in">
+                <div class="wood-sign rounded-3xl px-6 py-3 text-center max-w-3xl mx-auto w-full">
+                    <h2 class="text-outline-blue text-2xl sm:text-3xl font-extrabold">🎵 Lagu ${map.title}</h2>
+                </div>
+
+                <div class="my-auto py-2 w-full max-w-3xl mx-auto">
+                    <div class="choice-frame-C rounded-3xl p-2.5 shadow-2xl">
+                        <div class="bg-slate-900 rounded-2xl overflow-hidden aspect-video relative flex items-center justify-center">
+                            <video id="islandSongPlayer" src="${videoSrc}" controls autoplay playsinline
+                                onerror="handleSongVideoMissing()"
+                                class="w-full h-full object-contain bg-black">
+                            </video>
+                            <div id="videoMissingFallback" class="hidden flex-col items-center justify-center text-center p-6 text-white">
+                                <span class="text-5xl mb-2">🎬</span>
+                                <p class="text-lg font-extrabold text-amber-300 mb-1">File Video Lagu Belum Ada</p>
+                                <p class="text-xs sm:text-sm text-slate-200 max-w-md">
+                                    Simpan file video MP4 Kakak dengan nama <strong class="text-emerald-300">${videoSrc}</strong> di folder yang sama dengan file HTML ini.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                ${renderBottomPillBar({
+                    backAction: "stopIslandVideoAndBack()",
+                    midLabel: "Ulangi",
+                    midIcon: "🔄",
+                    midAction: "replayIslandVideo()",
+                    nextLabel: "Ke Lv 1",
+                    nextAction: "stopIslandVideoAndStartLv1()"
+                })}
+            </div>`;
+        }
+
+        function handleSongVideoMissing() {
+            const vid = document.getElementById('islandSongPlayer');
+            const fb = document.getElementById('videoMissingFallback');
+            if (vid) vid.classList.add('hidden');
+            if (fb) {
+                fb.classList.remove('hidden');
+                fb.classList.add('flex');
+            }
+        }
+
+        function replayIslandVideo() {
+            AudioEngine.playPop();
+            const vid = document.getElementById('islandSongPlayer');
+            if (vid) {
+                vid.currentTime = 0;
+                vid.play().catch(() => {});
+            }
+        }
+
+        function stopIslandVideoAndBack() {
+            const vid = document.getElementById('islandSongPlayer');
+            if (vid) vid.pause();
+            AudioEngine.playPop();
+            navigateTo('levelSelect');
+        }
+
+        function stopIslandVideoAndStartLv1() {
+            const vid = document.getElementById('islandSongPlayer');
+            if (vid) vid.pause();
+            startLevel(gameState.currentMapIdx, 0);
+        }
+        /* =========================================================================
+           8. ALUR SATU LEVEL (SCENE A -> B -> C -> D -> E)
+           ========================================================================= */
+        function startLevel(mapIdx, levelIdx) {
+            AudioEngine.playCorrect();
+            gameState.currentMapIdx = mapIdx;
+            gameState.currentLevelIdx = levelIdx;
+            gameState.scene = 'A';
+            gameState.videoStep = 0;
+            gameState.songStep = 0;
+
+            const levelData = MAPS_DATA[mapIdx].levels[levelIdx];
+            gameState.quizOrder = [...levelData.quizzes].sort(() => Math.random() - 0.5);
+            gameState.quizIndex = 0;
+            gameState.firstTryCorrectCount = 0;
+
+            navigateTo('playLevel');
+        }
+
+        function renderPlayLevelScreen(container) {
+            const map = MAPS_DATA[gameState.currentMapIdx];
+            const level = map.levels[gameState.currentLevelIdx];
+
+            if (gameState.scene === 'A') renderSceneA_Intro(container, map, level);
+            else if (gameState.scene === 'B') renderSceneB_Video(container, map, level);
+            else if (gameState.scene === 'C') renderSceneC_Song(container, map, level);
+            else if (gameState.scene === 'D') renderSceneD_Quiz(container, map, level);
+            else if (gameState.scene === 'E') renderSceneE_Reward(container, map, level);
+        }
+
+        /* -------------------- SCENE A: PEMBUKA -------------------- */
+        function renderSceneA_Intro(container, map, level) {
+            const prevStars = gameState.completedLevels[level.id] || 0;
+            container.innerHTML = `
+            <div class="flex-1 flex flex-col justify-between animate-bounce-in">
+                <div class="flex flex-col sm:flex-row items-center gap-3 w-full">
+                    ${renderTopLeftWoodBadge(`Level ${level.globalNum}`, prevStars)}
+                    ${renderTopCenterWoodBanner(level.title, "AudioEngine.playPop(); AudioEngine.speak(AudioEngine.lastText)")}
+                </div>
+
+                <div class="flex flex-col items-center justify-center my-auto text-center">
+                    <div class="speech-bubble px-5 py-2.5 mb-2 max-w-sm">
+                        <p class="font-extrabold text-slate-800 text-sm sm:text-base">"Ketuk Bobo untuk mulai belajar!"</p>
+                    </div>
+                    <button type="button" onclick="goSceneB()" class="animate-hint cursor-pointer focus:outline-none">
+                        ${renderChibiBoboSVG('wave', 'w-44 h-44 sm:w-52 sm:h-52')}
+                    </button>
+                </div>
+
+                ${renderBottomPillBar({
+                    backAction: "AudioEngine.playPop(); navigateTo('levelSelect')",
+                    midLabel: "Ulangi",
+                    midIcon: "🔄",
+                    midAction: "AudioEngine.playPop(); AudioEngine.speak(AudioEngine.lastText)",
+                    nextLabel: "Lanjut",
+                    nextAction: "goSceneB()"
+                })}
+            </div>`;
+
+            AudioEngine.speak(`${level.introSpeech} Ketuk Bobo untuk mulai!`);
+        }
+
+        function goSceneB() {
+            AudioEngine.playCorrect();
+            gameState.scene = 'B';
+            gameState.videoStep = 0;
+            renderApp();
+        }
+
+        /* -------------------- SCENE B: CERITA BERGAMBAR (IKON BUKU 📖) -------------------- */
+        function renderSceneB_Video(container, map, level) {
+            const scenes = level.videoScenes;
+            const current = scenes[gameState.videoStep];
+            const prevStars = gameState.completedLevels[level.id] || 0;
+
+            container.innerHTML = `
+            <div class="flex-1 flex flex-col justify-between animate-bounce-in">
+                <div class="flex flex-col sm:flex-row items-center gap-3 w-full">
+                    ${renderTopLeftWoodBadge(`Level ${level.globalNum}`, prevStars)}
+                    ${renderTopCenterWoodBanner(`📖 ${level.videoTitle} (${gameState.videoStep + 1}/${scenes.length})`, "AudioEngine.playPop(); AudioEngine.speak(AudioEngine.lastText)")}
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 my-auto py-2">
+                    ${renderBoboWithSpeechBubble('Ayo simak ceritanya bersama Bobo!', 'happy')}
+
+                    <div onclick="AudioEngine.playPop(); AudioEngine.speak('${current.text.replace(/'/g, "\\'")}')"
+                        class="choice-frame-A rounded-3xl p-2.5 flex-1 max-w-xl w-full cursor-pointer">
+                        <div class="bg-gradient-to-b from-sky-100 via-white to-emerald-100 rounded-2xl p-6 min-h-[200px] sm:min-h-[230px] flex flex-col items-center justify-center text-center">
+                            <div class="text-6xl sm:text-7xl mb-3 animate-float tracking-widest">${current.emoji}</div>
+                            <p class="text-lg sm:text-2xl font-extrabold text-slate-800 leading-snug">${current.text}</p>
+                        </div>
+                    </div>
+                </div>
+
+                ${renderBottomPillBar({
+                    backAction: "AudioEngine.playPop(); navigateTo('levelSelect')",
+                    midLabel: "Ulangi",
+                    midIcon: "🔄",
+                    midAction: "gameState.videoStep = 0; AudioEngine.playPop(); renderApp();",
+                    nextLabel: "Lanjut",
+                    nextAction: "nextVideoScene()"
+                })}
+            </div>`;
+
+            AudioEngine.speak(current.text);
+        }
+
+        function nextVideoScene() {
+            const level = MAPS_DATA[gameState.currentMapIdx].levels[gameState.currentLevelIdx];
+            if (gameState.videoStep < level.videoScenes.length - 1) {
+                AudioEngine.playPop();
+                gameState.videoStep++;
+                renderApp();
+            } else {
+                AudioEngine.playCorrect();
+                gameState.scene = 'D';
+                prepareQuizQuestion();
+                renderApp();
+            }
+        }
+
+        /* -------------------- SCENE C: LAGU INTERAKTIF 4 BARIS -------------------- */
+        function renderSceneC_Song(container, map, level) {
+            const lines = level.songLines;
+            const currentLine = lines[gameState.songStep];
+            const prevStars = gameState.completedLevels[level.id] || 0;
+
+            container.innerHTML = `
+            <div class="flex-1 flex flex-col justify-between animate-bounce-in">
+                <div class="flex flex-col sm:flex-row items-center gap-3 w-full">
+                    ${renderTopLeftWoodBadge(`Level ${level.globalNum}`, prevStars)}
+                    ${renderTopCenterWoodBanner(`🎵 ${level.songTitle} (${gameState.songStep + 1}/4)`, "tapSongIllustration()")}
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 my-auto py-2">
+                    ${renderBoboWithSpeechBubble('Ketuk gambarnya supaya bernyanyi!', 'happy')}
+
+                    <button type="button" id="songInteractiveBox" onclick="tapSongIllustration()"
+                        class="choice-frame-C rounded-3xl p-2.5 flex-1 max-w-xl w-full cursor-pointer active:scale-95 transition">
+                        <div class="bg-gradient-to-b from-amber-100 via-pink-50 to-purple-100 rounded-2xl p-6 min-h-[200px] sm:min-h-[230px] flex flex-col items-center justify-center text-center">
+                            <div class="text-6xl sm:text-7xl mb-3 animate-bounce">${currentLine.emoji}</div>
+                            <p class="text-xl sm:text-3xl font-extrabold text-purple-900 leading-snug">"${currentLine.lyric}"</p>
+                        </div>
+                    </button>
+                </div>
+
+                ${renderBottomPillBar({
+                    backAction: "AudioEngine.playPop(); navigateTo('levelSelect')",
+                    midLabel: "Nyanyi",
+                    midIcon: "🎵",
+                    midAction: "tapSongIllustration()",
+                    nextLabel: "Lanjut",
+                    nextAction: "nextSongLine()"
+                })}
+            </div>`;
+
+            AudioEngine.playSongNote(gameState.songStep);
+            setTimeout(() => AudioEngine.speak(currentLine.lyric), 420);
+        }
+
+        function tapSongIllustration() {
+            const level = MAPS_DATA[gameState.currentMapIdx].levels[gameState.currentLevelIdx];
+            const currentLine = level.songLines[gameState.songStep];
+            AudioEngine.playSongNote(gameState.songStep);
+            setTimeout(() => AudioEngine.speak(currentLine.lyric), 380);
+        }
+
+        function nextSongLine() {
+            const level = MAPS_DATA[gameState.currentMapIdx].levels[gameState.currentLevelIdx];
+            if (gameState.songStep < level.songLines.length - 1) {
+                gameState.songStep++;
+                renderApp();
+            } else {
+                AudioEngine.playCorrect();
+                gameState.scene = 'D';
+                prepareQuizQuestion();
+                renderApp();
+            }
+        }
+
+        /* -------------------- SCENE D: KUIS BERGAMBAR -------------------- */
+        function prepareQuizQuestion() {
+            const quiz = gameState.quizOrder[gameState.quizIndex];
+            gameState.quizAttempts = 0;
+            gameState.quizLocked = false;
+            gameState.quizAnsweredCorrectly = false;
+            gameState.boboSpeechText = 'Pilih jawaban yang benar, ya!';
+            gameState.boboMood = 'think';
+
+            const items = quiz.opts.map((optObj, idx) => ({
+                key: optObj.key,
+                label: optObj.label,
+                isCorrect: idx === quiz.ans
+            }));
+            gameState.shuffledOptions = items.sort(() => Math.random() - 0.5);
+        }
+
+        function renderSceneD_Quiz(container, map, level) {
+            const quiz = gameState.quizOrder[gameState.quizIndex];
+            const prevStars = gameState.completedLevels[level.id] || 0;
+            const letters = ['A', 'B', 'C'];
+            const frameClasses = ['choice-frame-A', 'choice-frame-B', 'choice-frame-C'];
+            const badgeColors = ['bg-sky-500', 'bg-lime-500', 'bg-purple-600'];
+
+            const optionCardsHtml = gameState.shuffledOptions.map((opt, idx) => {
+                const isRevealedCorrect = gameState.quizAnsweredCorrectly && opt.isCorrect;
+                return `
+                <button type="button" id="quizOpt-${idx}" onclick="handleQuizAnswer(${idx})"
+                    aria-label="Pilihan ${letters[idx]}: ${opt.label}"
+                    class="choice-card-wrap group relative pt-5 cursor-pointer focus:outline-none w-full max-w-[215px] mx-auto ${isRevealedCorrect ? 'choice-card-correct' : ''}">
+
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full ${badgeColors[idx]} border-4 border-white shadow-md flex items-center justify-center">
+                        <span class="text-outline-dark font-extrabold text-xl sm:text-2xl">${letters[idx]}</span>
+                    </div>
+
+                    <div id="checkBadge-${idx}" class="${isRevealedCorrect ? 'flex' : 'hidden'} absolute top-3 -right-2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-lime-500 border-4 border-white shadow-lg items-center justify-center text-white font-extrabold text-xl sm:text-2xl">
+                        ✓
+                    </div>
+
+                    <div class="${frameClasses[idx]} rounded-3xl p-2 sm:p-2.5 flex flex-col">
+                        <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-white">
+                            ${renderCardSceneIllustration(opt.key)}
+                        </div>
+
+                        ${gameState.showCardLabels ? `
+                            <div class="mt-2 bg-amber-50 border-2 border-amber-200 rounded-xl py-1.5 px-2 text-center shadow-inner">
+                                <span class="font-extrabold text-slate-800 text-xs sm:text-base leading-tight block truncate">
+                                    ${opt.label}
+                                </span>
+                            </div>
+                        ` : ''}
+                    </div>
+                </button>`;
+            }).join('');
+
+            container.innerHTML = `
+            <div class="flex-1 flex flex-col justify-between animate-bounce-in">
+                <div class="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-4 w-full">
+                    ${renderTopLeftWoodBadge(`Level ${level.globalNum}`, prevStars)}
+                    ${renderTopCenterWoodBanner(quiz.q, `AudioEngine.playPop(); AudioEngine.speak('${quiz.q.replace(/'/g, "\\'")}')`)}
+                </div>
+
+                <div class="flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-5 my-auto py-1">
+                    <div class="order-2 md:order-1">
+                        ${renderBoboWithSpeechBubble(gameState.boboSpeechText, gameState.boboMood)}
+                    </div>
+
+                    <div class="order-1 md:order-2 flex-1 w-full grid grid-cols-3 gap-2.5 sm:gap-5 items-center">
+                        ${optionCardsHtml}
+                    </div>
+                </div>
+
+                ${renderBottomPillBar({
+                    backAction: "AudioEngine.playPop(); navigateTo('levelSelect')",
+                    midLabel: "Dengar",
+                    midIcon: "🔄",
+                    midAction: `AudioEngine.playPop(); AudioEngine.speak('${quiz.q.replace(/'/g, "\\'")}')`,
+                    nextLabel: "Lanjut",
+                    nextAction: "advanceQuiz()",
+                    nextDisabled: !gameState.quizAnsweredCorrectly
+                })}
+            </div>`;
+
+            setTimeout(() => AudioEngine.speak(quiz.q), 250);
+        }
+
+        function handleQuizAnswer(optIdx) {
+            if (gameState.quizLocked) return;
+            const chosen = gameState.shuffledOptions[optIdx];
+            const quiz = gameState.quizOrder[gameState.quizIndex];
+            const cardEl = document.getElementById(`quizOpt-${optIdx}`);
+            const checkEl = document.getElementById(`checkBadge-${optIdx}`);
+            const bubbleText = document.getElementById('boboBubbleText');
+            const boboSlot = document.getElementById('boboMascotSlot');
+
+            if (chosen.isCorrect) {
+                gameState.quizLocked = true;
+                gameState.quizAnsweredCorrectly = true;
+                if (gameState.quizAttempts === 0) gameState.firstTryCorrectCount++;
+
+                AudioEngine.playCorrect();
+                spawnConfetti();
+
+                cardEl.classList.add('choice-card-correct');
+                if (checkEl) {
+                    checkEl.classList.remove('hidden');
+                    checkEl.classList.add('flex');
+                }
+
+                gameState.boboSpeechText = quiz.fact;
+                gameState.boboMood = 'happy';
+                if (bubbleText) bubbleText.textContent = quiz.fact;
+                if (boboSlot) boboSlot.innerHTML = renderChibiBoboSVG('happy', 'w-32 h-32 sm:w-44 sm:h-44');
+
+                renderApp();
+                AudioEngine.speak(quiz.fact, () => {
+                    setTimeout(() => {
+                        if (gameState.screen === 'playLevel' && gameState.scene === 'D' && gameState.quizAnsweredCorrectly) {
+                            advanceQuiz();
+                        }
+                    }, 800);
+                });
+            } else {
+                gameState.quizAttempts++;
+                AudioEngine.playGentleTryAgain();
+
+                cardEl.classList.remove('animate-wobble');
+                void cardEl.offsetWidth;
+                cardEl.classList.add('animate-wobble');
+
+                if (gameState.quizAttempts < 2) {
+                    gameState.boboSpeechText = 'Hampir! Coba lagi ya.';
+                    if (bubbleText) bubbleText.textContent = 'Hampir! Coba lagi ya.';
+                    AudioEngine.speak('Hampir! Coba lagi ya.');
+                } else {
+                    gameState.quizLocked = true;
+                    gameState.quizAnsweredCorrectly = true;
+                    gameState.boboSpeechText = quiz.fact;
+                    gameState.boboMood = 'happy';
+                    renderApp();
+                    AudioEngine.speak(`Ini jawabannya! ${quiz.fact}`, () => {
+                        setTimeout(() => {
+                            if (gameState.screen === 'playLevel' && gameState.scene === 'D' && gameState.quizAnsweredCorrectly) {
+                                advanceQuiz();
+                            }
+                        }, 1000);
+                    });
+                }
+            }
+        }
+
+        function advanceQuiz() {
+            if (gameState.quizIndex < gameState.quizOrder.length - 1) {
+                gameState.quizIndex++;
+                prepareQuizQuestion();
+                renderApp();
+            } else {
+                const totalQ = gameState.quizOrder.length;
+                let earned = 1;
+                if (gameState.firstTryCorrectCount >= totalQ - 1) earned = 3;
+                else if (gameState.firstTryCorrectCount >= 2) earned = 2;
+
+                gameState.lastEarnedStars = earned;
+                const level = MAPS_DATA[gameState.currentMapIdx].levels[gameState.currentLevelIdx];
+                const prevBest = gameState.completedLevels[level.id] || 0;
+                gameState.completedLevels[level.id] = Math.max(prevBest, earned);
+
+                if (!gameState.unlockedStickers.includes(level.sticker.id)) {
+                    gameState.unlockedStickers.push(level.sticker.id);
+                }
+
+                gameState.sessionLevelsCompleted++;
+                saveProgress();
+                updateHUD();
+
+                gameState.scene = 'E';
+                renderApp();
+            }
+        }
+
+        /* -------------------- SCENE E: HADIAH BINTANG & STIKER -------------------- */
+        function renderSceneE_Reward(container, map, level) {
+            const stars = gameState.lastEarnedStars;
+            spawnConfetti();
+            AudioEngine.playFanfare();
+
+            container.innerHTML = `
+            <div class="flex-1 flex flex-col justify-between animate-bounce-in">
+                <div class="flex flex-col sm:flex-row items-center gap-3 w-full">
+                    ${renderTopLeftWoodBadge(`Level ${level.globalNum}`, stars)}
+                    ${renderTopCenterWoodBanner('🎉 Hore! Kamu Hebat Sekali!')}
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-6 my-auto py-2">
+                    ${renderBoboWithSpeechBubble(`Kamu dapat ${stars} bintang & stiker baru!`, 'happy')}
+
+                    <div class="choice-frame-B rounded-3xl p-3 max-w-sm w-full text-center">
+                        <div class="bg-white rounded-2xl p-5 flex flex-col items-center">
+                            <div class="flex justify-center gap-2 text-5xl mb-2">
+                                ${[1, 2, 3].map(i => `<span class="${i <= stars ? 'animate-bounce' : 'opacity-25 grayscale'}">⭐</span>`).join('')}
+                            </div>
+                            <p class="text-xs font-extrabold text-amber-700 uppercase mb-2">Stiker Baru Masuk Album:</p>
+                            <button type="button" onclick="AudioEngine.playCorrect(); spawnConfetti(); AudioEngine.speak('${level.sticker.name}')"
+                                class="w-32 h-32 rounded-3xl bg-amber-50 border-4 border-amber-300 flex flex-col items-center justify-center p-2 shadow-md animate-hint">
+                                <span class="text-5xl mb-1">${level.sticker.emoji}</span>
+                                <span class="text-xs font-extrabold text-slate-800 leading-tight">${level.sticker.name}</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                ${renderBottomPillBar({
+                    backAction: "AudioEngine.playPop(); navigateTo('world')",
+                    midLabel: "Album",
+                    midIcon: "📒",
+                    midAction: "AudioEngine.playPop(); navigateTo('stickerAlbum')",
+                    nextLabel: "Lanjut",
+                    nextAction: "finishLevelAndReturnWorld()"
+                })}
+            </div>`;
+
+            AudioEngine.speak(`Hore! Kamu hebat ${gameState.playerName}! Kamu mendapat ${stars} bintang dan stiker ${level.sticker.name}!`);
+        }
+
+        function finishLevelAndReturnWorld() {
+            AudioEngine.playPop();
+            if (gameState.sessionLevelsCompleted > 0 && gameState.sessionLevelsCompleted % 3 === 0) {
+                showRestModal();
+            } else {
+                navigateTo('world');
+            }
+        }
+
+        /* -------------------- LAYAR 7: ALBUM STIKER -------------------- */
+        function renderStickerAlbumScreen(container) {
+            const allStickers = MAPS_DATA.flatMap(m => m.levels.map(l => ({
+                ...l.sticker,
+                unlocked: gameState.unlockedStickers.includes(l.sticker.id)
+            })));
+
+            const cards = allStickers.map(st => `
+                <button type="button" onclick="${st.unlocked ? `AudioEngine.playCorrect(); AudioEngine.speak('${st.name}')` : `AudioEngine.playGentleTryAgain(); AudioEngine.speak('Selesaikan level di Peta Dunia untuk membuka stiker ini!')`}"
+                    class="rounded-3xl p-3 border-4 flex flex-col items-center justify-center text-center transition
+                    ${st.unlocked ? 'bg-white border-amber-400 shadow-md hover:scale-105 cursor-pointer' : 'bg-white/60 border-slate-300 opacity-65'}">
+                    <span class="text-4xl sm:text-5xl mb-1">${st.unlocked ? st.emoji : '❓'}</span>
+                    <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 leading-tight">
+                        ${st.unlocked ? st.name : 'Terkunci'}
+                    </span>
+                </button>
+            `).join('');
+
+            container.innerHTML = `
+            <div class="flex-1 flex flex-col justify-between animate-bounce-in">
+                <div class="wood-sign rounded-3xl px-6 py-3 text-center max-w-2xl mx-auto w-full">
+                    <h2 class="text-outline-blue text-2xl sm:text-3xl font-extrabold">📒 Album Stiker (${gameState.unlockedStickers.length}/10)</h2>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 max-w-4xl mx-auto w-full my-auto py-3">
+                    ${cards}
+                </div>
+
+                ${renderBottomPillBar({
+                    backAction: "AudioEngine.playPop(); navigateTo('world')",
+                    midLabel: "Dengar",
+                    midIcon: "🔊",
+                    midAction: "AudioEngine.playPop(); AudioEngine.speak('Ketuk stiker yang sudah terbuka untuk mendengar namanya!')",
+                    nextLabel: "Peta",
+                    nextAction: "AudioEngine.playPop(); navigateTo('world')"
+                })}
+            </div>`;
+
+            AudioEngine.speak('Ini Album Stikermu! Ketuk stiker untuk mendengar namanya.');
+        }
+
+        /* =========================================================================
+           9. MENU GURU & ORANG TUA (TAHAN 3 DETIK) & MODAL ISTIRAHAT
+           ========================================================================= */
+        let holdTimer = null;
+        let holdInterval = null;
+        let holdStart = 0;
+        const HOLD_DURATION = 3000;
+
+        function startTeacherHold(e) {
+            if (e) e.preventDefault();
+            cancelTeacherHold();
+            holdStart = Date.now();
+            const circle = document.getElementById('holdProgressCircle');
+            holdInterval = setInterval(() => {
+                const ratio = Math.min(1, (Date.now() - holdStart) / HOLD_DURATION);
+                circle.style.strokeDashoffset = 94.2 * (1 - ratio);
+            }, 50);
+            holdTimer = setTimeout(() => {
+                cancelTeacherHold();
+                openTeacherModal();
+            }, HOLD_DURATION);
+        }
+
+        function cancelTeacherHold() {
+            clearTimeout(holdTimer);
+            clearInterval(holdInterval);
+            const circle = document.getElementById('holdProgressCircle');
+            if (circle) circle.style.strokeDashoffset = 94.2;
+        }
+
+        function openTeacherModal() {
+            AudioEngine.stopSpeech();
+            AudioEngine.playPop();
+            document.getElementById('teacherNameInput').value = gameState.playerName;
+            updateTeacherModalUI();
+            const modal = document.getElementById('teacherModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeTeacherModal() {
+            const modal = document.getElementById('teacherModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            cancelResetProgress();
+            updateHUD();
+            if (gameState.screen === 'playLevel' && gameState.scene === 'D') {
+                renderApp();
+            }
+        }
+
+        function toggleCardLabelsSetting() {
+            gameState.showCardLabels = !gameState.showCardLabels;
+            saveProgress();
+            updateTeacherModalUI();
+        }
+
+      function updateTeacherModalUI() {
+            const labelBtn = document.getElementById('toggleCardLabelsBtn');
+            labelBtn.textContent = gameState.showCardLabels ? 'Tampil' : 'Sembunyi (Gambar Saja)';
+            labelBtn.className = gameState.showCardLabels
+                ? 'px-3.5 py-1.5 rounded-xl font-bold text-xs bg-emerald-500 text-white shadow'
+                : 'px-3.5 py-1.5 rounded-xl font-bold text-xs bg-amber-500 text-white shadow';
+
+            const statusBtn = document.getElementById('teacherSoundStatus');
+            statusBtn.textContent = AudioEngine.muted ? 'Mati (Mute)' : 'Aktif';
+            statusBtn.className = AudioEngine.muted
+                ? 'px-3.5 py-1 rounded-xl font-bold text-xs bg-rose-100 text-rose-700'
+                : 'px-3.5 py-1 rounded-xl font-bold text-xs bg-emerald-100 text-emerald-700';
+
+            document.getElementById('teacherSessionCount').textContent =
+                `Sesi ini: ${gameState.sessionLevelsCompleted}/3 level • ⭐ ${getTotalStars()}/30 • 📒 ${gameState.unlockedStickers.length}/10`;
+
+            document.getElementById('teacherProgressList').innerHTML = MAPS_DATA.map((m, idx) => {
+                const s1 = gameState.completedLevels[m.levels[0].id] || 0;
+                const s2 = gameState.completedLevels[m.levels[1].id] || 0;
+                const prevMap = idx > 0 ? MAPS_DATA[idx - 1] : null;
+                const isUnlocked = idx === 0 || (
+                    (gameState.completedLevels[prevMap.levels[0].id] || 0) > 0 &&
+                    (gameState.completedLevels[prevMap.levels[1].id] || 0) > 0
+                );
+                const statusBadge = (s1 > 0 && s2 > 0)
+                    ? '<span class="text-emerald-700 font-extrabold">Selesai</span>'
+                    : (isUnlocked ? '<span class="text-sky-700 font-extrabold">Terbuka</span>' : '<span class="text-slate-400 font-bold">Terkunci</span>');
+
+                return `
+                <div class="flex items-center justify-between bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
+                    <span class="font-bold text-slate-700">${m.icon} ${m.title} ${statusBadge}</span>
+                    <div class="flex gap-3 font-semibold">
+                        <span>Lv 1: ${s1 > 0 ? '⭐'.repeat(s1) : '-'}</span>
+                        <span>Lv 2: ${s2 > 0 ? '⭐'.repeat(s2) : '-'}</span>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function saveTeacherSettings() {
+            const val = document.getElementById('teacherNameInput').value.trim();
+            if (val) {
+                gameState.playerName = val;
+                saveProgress();
+                updateHUD();
+                AudioEngine.playPop();
+            }
+        }
+
+        function askResetProgress() {
+            document.getElementById('showResetBtn').classList.add('hidden');
+            document.getElementById('resetConfirmBox').classList.remove('hidden');
+            document.getElementById('resetConfirmBox').classList.add('flex');
+        }
+
+        function cancelResetProgress() {
+            document.getElementById('showResetBtn').classList.remove('hidden');
+            document.getElementById('resetConfirmBox').classList.add('hidden');
+            document.getElementById('resetConfirmBox').classList.remove('flex');
+        }
+
+        function confirmResetProgress() {
+            gameState.completedLevels = {};
+            gameState.unlockedStickers = [];
+            gameState.sessionLevelsCompleted = 0;
+            saveProgress();
+            cancelResetProgress();
+            updateTeacherModalUI();
+            updateHUD();
+            AudioEngine.playPop();
+            if (['world', 'levelSelect', 'stickerAlbum'].includes(gameState.screen)) {
+                renderApp();
+            }
+        }
+
+        function unlockAllForTeacher() {
+            MAPS_DATA.forEach(m => {
+                m.levels.forEach(l => {
+                    if (!gameState.completedLevels[l.id]) {
+                        gameState.completedLevels[l.id] = 3;
+                    }
+                    if (!gameState.unlockedStickers.includes(l.sticker.id)) {
+                        gameState.unlockedStickers.push(l.sticker.id);
+                    }
+                });
+            });
+            saveProgress();
+            updateTeacherModalUI();
+            updateHUD();
+            AudioEngine.playCorrect();
+            if (['world', 'levelSelect', 'stickerAlbum'].includes(gameState.screen)) {
+                renderApp();
+            }
+        }
+
+        function showRestModal() {
+            document.getElementById('restBoboContainer').innerHTML = renderChibiBoboSVG('sleep', 'w-40 h-40');
+            const modal = document.getElementById('restModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            AudioEngine.speak('Mata Bobo mau tidur dulu. Kamu hebat sudah menjaga Bumi hari ini! Sampai jumpa!');
+        }
+
+        function continueAfterRest() {
+            AudioEngine.playPop();
+            const modal = document.getElementById('restModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            navigateTo('world');
+        }
+
+        function goHomeFromRest() {
+            AudioEngine.playPop();
+            const modal = document.getElementById('restModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            navigateTo('splash');
+        }
+
+        /* =========================================================================
+           10. INISIALISASI
+           ========================================================================= */
+        window.onload = function () {
+            loadProgress();
+            AudioEngine.loadVoices();
+            renderApp();
+        };
+    </script>
+</body>
+</html>
